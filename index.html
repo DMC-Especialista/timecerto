@@ -1,0 +1,2989 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#F5F6F8" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0E1014" media="(prefers-color-scheme: dark)">
+    <meta name="description" content="Time Certo: sorteio justo e equilibrado, do seu jeito.">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Time Certo">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Time Certo</title>
+
+    <style>
+        /* =====================================================================
+           GERADOR DE TIMES — v12 (visual redesenhado)
+           Paleta enxuta, uma cor de destaque, modo escuro automático.
+           ===================================================================== */
+        :root {
+            --bg: #F5F6F8;
+            --surface: #FFFFFF;
+            --surface-2: #F6F7F9;
+            --seg-active: #FFFFFF;
+            --input-bg: #FFFFFF;
+            --btn-secondary-bg: #FFFFFF;
+            --team-bg: #FFFFFF;
+            --text: #1A1D23;
+            --muted: #636B78;
+            --faint: #9AA1AD;
+            --border: #E5E7EB;
+            --line: #D5D9E0;
+            --accent: #4F46E5;
+            --accent-hover: #4338CA;
+            --accent-soft: #EEF0FF;
+            --accent-text: #FFFFFF;
+            --danger: #DC2626;
+            --danger-soft: #FEF2F2;
+            --success: #16A34A;
+            --warn-soft: #FFFBEB;
+            --warn-border: #FCE7A6;
+            --warn-text: #8A5A00;
+            --star: #F5B301;
+            --star-empty: #D9DCE1;
+            --star-soft: rgba(245, 179, 1, 0.14);
+            --star-text: #A16207;
+            --radius: 16px;
+            --radius-sm: 10px;
+            --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 16px rgba(16, 24, 40, 0.05);
+            --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                /* v12.1: cartões mais claros que o fundo e bordas visíveis no celular */
+                --bg: #0B0D12;
+                --surface: #1B1F28;
+                --surface-2: #252A35;
+                --seg-active: #3B4252;
+                --input-bg: #12151C;
+                --btn-secondary-bg: #272C38;
+                --team-bg: #232833;
+                --text: #EEF0F4;
+                --muted: #AEB5C2;
+                --faint: #848C9C;
+                --border: #343A48;
+                --line: #343A48;
+                --accent: #8B93FA;
+                --accent-hover: #A5B4FC;
+                --accent-soft: rgba(139, 147, 250, 0.20);
+                --accent-text: #0B0D12;
+                --danger: #F87171;
+                --danger-soft: rgba(248, 113, 113, 0.16);
+                --success: #4ADE80;
+                --warn-soft: rgba(251, 191, 36, 0.10);
+                --warn-border: rgba(251, 191, 36, 0.35);
+                --warn-text: #FCD34D;
+                --star-empty: #454C5C;
+                --star-soft: rgba(251, 191, 36, 0.16);
+                --star-text: #FBBF24;
+                --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 8px 24px rgba(0, 0, 0, 0.45);
+            }
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font);
+            font-size: 15px;
+            line-height: 1.45;
+            -webkit-font-smoothing: antialiased;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .container {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 24px 16px 32px;
+        }
+
+        /* --- ÍCONES EMBUTIDOS (não dependem de internet) --- */
+        i.ic {
+            display: inline-block;
+            width: 1.15em;
+            height: 1.15em;
+            flex-shrink: 0;
+            background-color: currentColor;
+            -webkit-mask: var(--icon) center / contain no-repeat;
+            mask: var(--icon) center / contain no-repeat;
+        }
+        i.ic-ball { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M12 12c-1.2-3.8-.6-7 1.2-9.3M12 12c3.9-.9 6.9.3 8.9 2.6M12 12c-2.7 2.9-6 3.8-9 3.2M7.6 4.3c3.6 1.3 5.6 4.2 4.4 7.7M21.2 10.2c-3.2 2.1-6.4 2.3-9.2 1.8M7.3 20.3c-.1-3.6 1.6-6.4 4.7-8.3'/%3E%3C/svg%3E"); }
+        i.ic-chevron { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); }
+        i.ic-plus { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E"); }
+        i.ic-minus { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E"); }
+        i.ic-x { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E"); }
+        i.ic-trash { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6.5h17M9 6.5V4.5h6v2M6 6.5l.9 13a1.5 1.5 0 0 0 1.5 1.5h7.2a1.5 1.5 0 0 0 1.5-1.5l.9-13M10 10.5v6.5M14 10.5v6.5'/%3E%3C/svg%3E"); }
+        i.ic-edit { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4L19.3 8.7a2.1 2.1 0 0 0-3-3L5 17z M14.5 7.5l2 2'/%3E%3C/svg%3E"); }
+        i.ic-dice { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='3.5' width='17' height='17' rx='4'/%3E%3Ccircle cx='8.5' cy='8.5' r='1.2' fill='black'/%3E%3Ccircle cx='15.5' cy='8.5' r='1.2' fill='black'/%3E%3Ccircle cx='12' cy='12' r='1.2' fill='black'/%3E%3Ccircle cx='8.5' cy='15.5' r='1.2' fill='black'/%3E%3Ccircle cx='15.5' cy='15.5' r='1.2' fill='black'/%3E%3C/svg%3E"); }
+        i.ic-scale { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5v17M7.5 20.5h9M4.5 7h15M12 3.5'/%3E%3Cpath d='M4.5 7L2 13a2.6 2.6 0 0 0 5 0z M19.5 7L17 13a2.6 2.6 0 0 0 5 0z'/%3E%3C/svg%3E"); }
+        i.ic-copy { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='12' height='12' rx='2.5'/%3E%3Cpath d='M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5'/%3E%3C/svg%3E"); }
+        i.ic-share { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='18' cy='5.5' r='2.5'/%3E%3Ccircle cx='6' cy='12' r='2.5'/%3E%3Ccircle cx='18' cy='18.5' r='2.5'/%3E%3Cpath d='M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1'/%3E%3C/svg%3E"); }
+        i.ic-check { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E"); }
+        i.ic-whats { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 20.5l1.3-4.6A8.5 8.5 0 1 1 8.2 19.3z'/%3E%3Cpath d='M9.2 8.6c.2-.5.6-.5.9-.5h.5c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .5-.1.7l-.5.6c.6 1.2 1.6 2.2 2.8 2.8l.6-.5c.2-.2.5-.2.7-.1l1.5.6c.3.1.4.3.4.5v.5c0 .3 0 .7-.5.9-.6.3-1.6.5-3.1-.2-1.6-.7-3-2.1-3.7-3.7-.7-1.5-.5-2.5-.2-3.1z' fill='black' stroke='none'/%3E%3C/svg%3E"); }
+        i.ic-link { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 15l6-6'/%3E%3Cpath d='M11 6l.46-.54a5 5 0 0 1 7.07 7.08l-.53.46'/%3E%3Cpath d='M13 18l-.4.53a5.07 5.07 0 0 1-7.13 0 4.97 4.97 0 0 1 0-7.07l.53-.46'/%3E%3C/svg%3E"); }
+        i.ic-apart { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12h18'/%3E%3Cpath d='M7 8l-4 4 4 4'/%3E%3Cpath d='M17 8l4 4-4 4'/%3E%3C/svg%3E"); }
+        i.ic-history { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 12a9 9 0 1 0 2.6-6.4L3 8M3 3v5h5M12 7.5v4.5l3 2'/%3E%3C/svg%3E"); }
+
+        /* --- CABEÇALHO --- */
+        .app-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 4px 2px 22px;
+        }
+        .logo {
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+            background: var(--accent);
+            color: var(--accent-text);
+            display: grid;
+            place-items: center;
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+        .app-title {
+            font-size: 1.35rem;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            margin: 0;
+            line-height: 1.2;
+        }
+        .app-subtitle {
+            margin: 2px 0 0;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+        .signature {
+            margin-left: auto;
+            align-self: flex-start;
+            margin-top: 4px;
+            color: var(--faint);
+            font-size: 0.72rem;
+            white-space: nowrap;
+        }
+
+        /* --- CARTÕES (SEÇÕES) --- */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 14px;
+        }
+        .card > summary {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 18px;
+            cursor: pointer;
+            user-select: none;
+        }
+        .card > summary::-webkit-details-marker { display: none; }
+        .step {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+        .card-title {
+            font-weight: 650;
+            font-size: 1rem;
+            white-space: nowrap;
+        }
+        .card-summary {
+            margin-left: auto;
+            min-width: 0;
+            color: var(--muted);
+            font-size: 0.82rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .chev {
+            color: var(--faint);
+            transition: transform 0.2s ease;
+        }
+        .card[open] > summary .chev { transform: rotate(180deg); }
+        .card-body { padding: 0 18px 18px; }
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+        .card-footer .link-btn { margin-left: auto; white-space: nowrap; }
+
+        /* --- BOTÕES --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            height: 44px;
+            padding: 0 16px;
+            border: 1px solid transparent;
+            border-radius: var(--radius-sm);
+            font: inherit;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.06s;
+        }
+        .btn:active { transform: scale(0.98); }
+        .btn:focus-visible, .icon-btn:focus-visible, .link-btn:focus-visible, .stepper button:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+        .btn-primary { background: var(--accent); color: var(--accent-text); }
+        .btn-secondary { background: var(--btn-secondary-bg); color: var(--text); border-color: var(--border); }
+        .btn-danger { background: var(--danger); color: #FFFFFF; }
+        .btn-block { width: 100%; }
+        .btn-lg { height: 54px; font-size: 1.02rem; border-radius: 14px; }
+        .btn.is-success { background: var(--success); color: #FFFFFF; border-color: transparent; }
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            display: inline-grid;
+            place-items: center;
+            border: none;
+            border-radius: 9px;
+            background: transparent;
+            color: var(--faint);
+            cursor: pointer;
+            transition: background-color 0.15s, color 0.15s;
+        }
+
+        .link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 2px;
+            background: none;
+            border: none;
+            font: inherit;
+            font-size: 0.82rem;
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        /* --- CAMPOS --- */
+        .input {
+            width: 100%;
+            height: 44px;
+            padding: 0 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--input-bg);
+            color: var(--text);
+            font: inherit;
+            font-size: 16px; /* evita zoom automático no iPhone */
+            transition: border-color 0.15s, box-shadow 0.15s;
+        }
+        .input::placeholder { color: var(--faint); }
+        .input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+        select.input {
+            appearance: none;
+            -webkit-appearance: none;
+            padding-right: 30px;
+            text-overflow: ellipsis;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239AA1AD' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+            background-size: 14px;
+        }
+        .input.input-error {
+            border-color: var(--danger);
+            animation: shake-field 0.4s ease;
+        }
+
+        .field-label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--muted);
+        }
+        .req { color: var(--danger); }
+        .req-note {
+            margin: 10px 2px 0;
+            font-size: 0.75rem;
+            color: var(--faint);
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px 14px;
+            align-items: end;
+        }
+        .group-title {
+            margin: 22px 0 10px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--faint);
+        }
+        .group-title:first-child { margin-top: 2px; }
+        .group-title small {
+            text-transform: none;
+            letter-spacing: 0;
+            font-weight: 500;
+        }
+
+        /* Campo numérico com botões – / + */
+        .stepper {
+            display: flex;
+            align-items: center;
+            height: 44px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--input-bg);
+            overflow: hidden;
+            transition: border-color 0.15s, box-shadow 0.15s, background-color 0.15s;
+        }
+        .stepper button {
+            width: 42px;
+            height: 100%;
+            display: grid;
+            place-items: center;
+            border: none;
+            background: transparent;
+            color: var(--muted);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .stepper input {
+            flex: 1;
+            width: 100%;
+            min-width: 0;
+            height: 100%;
+            border: none;
+            background: transparent;
+            text-align: center;
+            font: inherit;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text);
+            -moz-appearance: textfield;
+        }
+        .stepper input::placeholder { color: var(--faint); font-weight: 400; }
+        .stepper input:focus { outline: none; }
+        .stepper input::-webkit-outer-spin-button,
+        .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+        .stepper:focus-within {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-soft);
+        }
+
+        /* Destaque de campo obrigatório não preenchido */
+        .stepper.input-error {
+            border-color: var(--danger);
+            background: var(--danger-soft);
+            box-shadow: 0 0 0 3px var(--danger-soft);
+            animation: shake-field 0.4s ease;
+        }
+        .field-label.label-error { color: var(--danger); }
+        .field-error-msg {
+            display: none;
+            margin: 14px 0 0;
+            padding: 9px 12px;
+            border-left: 3px solid var(--danger);
+            border-radius: 8px;
+            background: var(--danger-soft);
+            color: var(--danger);
+            font-size: 0.84rem;
+            font-weight: 600;
+        }
+        .field-error-msg.visible {
+            display: block;
+            animation: fade-in 0.25s ease;
+        }
+
+        /* --- CONTROLE SEGMENTADO --- */
+        .segmented {
+            display: flex;
+            gap: 3px;
+            padding: 3px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+        }
+        .segmented input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+        .segmented label {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            height: 36px;
+            padding: 0 12px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--muted);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 0.15s, color 0.15s, box-shadow 0.15s;
+        }
+        .segmented input:checked + label {
+            background: var(--seg-active);
+            color: var(--text);
+            font-weight: 600;
+            box-shadow: 0 1px 3px rgba(16, 24, 40, 0.12);
+        }
+        .segmented input:focus-visible + label { outline: 2px solid var(--accent); }
+        .hint {
+            margin: 8px 2px 0;
+            font-size: 0.8rem;
+            line-height: 1.45;
+            color: var(--muted);
+        }
+
+        /* --- JOGADORES --- */
+        .add-row {
+            display: grid;
+            grid-template-columns: 1fr auto auto;
+            gap: 8px;
+            /* v15: fica fixa no topo enquanto a lista de jogadores rola (logo abaixo do título) */
+            position: sticky;
+            top: var(--player-head-h, 0px);
+            z-index: 5;
+            margin: 0 -18px;
+            padding: 10px 18px 12px;
+            background: var(--surface);
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        /* v15.1: o título "1 Jogadores" também fica fixo, para recolher/expandir fácil */
+        #playerSection[open] > summary {
+            position: sticky;
+            top: 0;
+            z-index: 6;
+            background: var(--surface);
+            border-radius: var(--radius) var(--radius) 0 0;
+        }
+        .add-row.stuck {
+            border-bottom-color: var(--border);
+            box-shadow: 0 6px 12px -8px rgba(16, 24, 40, 0.18);
+        }
+        .player-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            margin: 4px -6px 0;
+        }
+        .player-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 46px;
+            padding: 4px 4px 4px 10px;
+            border-radius: 10px;
+            transition: background-color 0.15s;
+        }
+        .player-gender {
+            width: 22px;
+            text-align: center;
+            font-size: 1.05rem;
+            flex-shrink: 0;
+        }
+        .player-name {
+            flex: 1;
+            min-width: 0;
+            font-weight: 500;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .stars {
+            display: flex;
+            flex-shrink: 0;
+            user-select: none;
+        }
+        .star {
+            padding: 4px 1px;
+            font-size: 1.05rem;
+            line-height: 1;
+            color: var(--star-empty);
+            cursor: pointer;
+            transition: color 0.15s, transform 0.1s;
+        }
+        .star.filled { color: var(--star); }
+        .row-actions { display: flex; flex-shrink: 0; }
+
+        .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+        .chip {
+            padding: 3px 10px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: var(--surface-2);
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+
+        .empty {
+            margin-top: 12px;
+            padding: 22px 14px;
+            border: 1px dashed var(--border);
+            border-radius: 12px;
+            text-align: center;
+            font-size: 0.86rem;
+            color: var(--muted);
+        }
+        .empty strong { display: block; color: var(--text); font-weight: 600; margin-bottom: 2px; }
+
+        /* --- REGRAS --- */
+        .rule-row {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr) auto;
+            gap: 6px;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .rule-row.incomplete select { border-style: dashed; }
+        /* campos das regras mais compactos, para os nomes caberem no celular */
+        .rule-row select.input { padding-left: 8px; padding-right: 24px; background-position: right 7px center; }
+        .rule-row .icon-btn { width: 30px; }
+        .rule-type {
+            height: 44px;
+            min-width: 50px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 1.15rem;
+            cursor: pointer;
+            transition: background-color 0.15s, transform 0.1s;
+        }
+        .rule-type:active { transform: scale(0.94); }
+        .rule-type { display: grid; place-items: center; font-size: 1.2rem; }
+        .rule-type.together { background: var(--accent-soft); color: var(--accent); }
+        .rule-type.apart { background: var(--danger-soft); color: var(--danger); }
+        /* número da regra (o mesmo que aparece nas etiquetas do resultado) */
+        .rule-num {
+            min-width: 22px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-align: center;
+            color: var(--faint);
+        }
+        #rulesList { margin-bottom: 4px; }
+
+        /* --- BOTÃO GERAR (fixo no rodapé enquanto a pessoa configura) --- */
+        .generate-bar {
+            position: sticky;
+            bottom: 0;
+            z-index: 20;
+            margin: 0 -16px 14px;
+            padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0), var(--bg) 40%);
+        }
+        .btn-generate { box-shadow: 0 8px 22px rgba(79, 70, 229, 0.28); }
+
+        /* --- RESULTADO --- */
+        .result-head {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            margin-bottom: 14px;
+        }
+        .result-title { font-size: 1.05rem; font-weight: 700; }
+        .result-meta { font-size: 0.8rem; color: var(--muted); line-height: 1.5; }
+        .result-meta span { white-space: nowrap; }
+        .teams-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+        .team {
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            border-radius: 13px;
+            background: var(--team-bg);
+            animation: reveal 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        }
+        .team::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--team-color);
+        }
+        .team-head {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 12px 8px 18px;
+        }
+        .team-name { font-weight: 700; white-space: nowrap; }
+        .team-size { font-size: 0.78rem; color: var(--faint); font-weight: 500; }
+        .team-badges { margin-left: auto; display: flex; gap: 6px; }
+        .badge {
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: var(--surface-2);
+            font-size: 0.74rem;
+            font-weight: 600;
+            color: var(--muted);
+            white-space: nowrap;
+        }
+        .badge.score { background: var(--star-soft); color: var(--star-text); }
+        .team-list {
+            list-style: none;
+            margin: 0;
+            padding: 0 14px 10px 18px;
+        }
+        .team-list li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 0;
+            border-top: 1px solid var(--border);
+            font-size: 0.92rem;
+        }
+        .team-list li:first-child { border-top: none; }
+        .p-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .p-stars { min-width: 1.9em; text-align: right; font-size: 0.74rem; color: var(--star-text); white-space: nowrap; font-variant-numeric: tabular-nums; }
+        .p-stars.zero { color: var(--faint); opacity: 0.6; }
+        .tag {
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-size: 0.68rem;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .tag { display: inline-flex; align-items: center; gap: 3px; }
+        .tag .ic { width: 1.05em; height: 1.05em; }
+        .tag.together { background: var(--accent-soft); color: var(--accent); }
+        .tag.apart { background: var(--danger-soft); color: var(--danger); }
+        .team.bench {
+            grid-column: 1 / -1;
+            background: var(--warn-soft);
+            border-color: var(--warn-border);
+        }
+        .team.bench::before { display: none; }
+        .team.bench .team-head { padding-left: 14px; }
+        .team.bench .team-name { color: var(--warn-text); }
+        .team.bench .team-list { padding-left: 14px; }
+        .team.bench .team-list li { border-top-color: var(--warn-border); }
+        .notice {
+            padding: 12px 14px;
+            border-radius: 12px;
+            background: var(--warn-soft);
+            border: 1px solid var(--warn-border);
+            color: var(--warn-text);
+            font-size: 0.86rem;
+            margin-bottom: 12px;
+        }
+        .result-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        /* --- HISTÓRICO --- */
+        .history-item {
+            padding: 12px 0;
+            border-top: 1px solid var(--border);
+            font-size: 0.84rem;
+            color: var(--muted);
+        }
+        .history-item:first-child { border-top: none; padding-top: 0; }
+        .history-time { font-size: 0.78rem; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+        .history-item b { color: var(--text); font-weight: 600; }
+
+        .app-footer { text-align: center; margin-top: 18px; }
+
+        /* --- CAIXAS DE DIÁLOGO --- */
+        .modal {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background: rgba(10, 12, 16, 0.5);
+            backdrop-filter: blur(3px);
+            -webkit-backdrop-filter: blur(3px);
+        }
+        .modal.open { display: flex; animation: fade-in 0.15s ease; }
+        .modal-box {
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+            border-radius: 18px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+            animation: pop 0.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+        }
+        .modal-title { margin: 0 0 6px; font-size: 1.05rem; font-weight: 700; }
+        .modal-text {
+            margin: 0 0 18px;
+            font-size: 0.9rem;
+            color: var(--muted);
+            white-space: pre-line;
+        }
+        .modal-field { margin-bottom: 14px; }
+        .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+
+        /* --- AVISO RÁPIDO (toast) --- */
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: calc(96px + env(safe-area-inset-bottom));
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            max-width: calc(100% - 32px);
+            padding: 10px 16px;
+            border-radius: 999px;
+            background: #1F2430;
+            color: #FFFFFF;
+            font-size: 0.86rem;
+            font-weight: 500;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transform: translate(-50%, 16px);
+            transition: opacity 0.25s, transform 0.25s;
+            pointer-events: none;
+        }
+        .toast.show { opacity: 1; transform: translate(-50%, 0); }
+        @media (prefers-color-scheme: dark) {
+            .toast { background: #E8EAEE; color: #0E1014; }
+        }
+
+        /* --- ANIMAÇÕES --- */
+        @keyframes shake-field {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-6px); }
+            40% { transform: translateX(6px); }
+            60% { transform: translateX(-4px); }
+            80% { transform: translateX(4px); }
+        }
+        @keyframes fade-in {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes reveal {
+            from { opacity: 0; transform: translateY(12px) scale(0.98); }
+            to { opacity: 1; transform: none; }
+        }
+        @keyframes pop {
+            from { opacity: 0; transform: scale(0.96) translateY(8px); }
+            to { opacity: 1; transform: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+        }
+
+        /* --- TELAS GRANDES --- */
+        @media (min-width: 560px) {
+            .teams-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        /* Regras no celular: jogadores um embaixo do outro, para os nomes caberem inteiros */
+        @media (max-width: 420px) {
+            .rule-row {
+                grid-template-columns: auto minmax(0, 1fr) auto auto;
+                grid-template-areas: "num a type del" "num b type del";
+                row-gap: 6px;
+                padding-bottom: 12px;
+                margin-bottom: 12px;
+                border-bottom: 1px solid var(--border);
+            }
+            .rule-row > .rule-num { grid-area: num; }
+            .rule-row > select:nth-of-type(1) { grid-area: a; }
+            .rule-row > select:nth-of-type(2) { grid-area: b; }
+            .rule-row > .rule-type { grid-area: type; height: auto; align-self: stretch; min-width: 44px; }
+            .rule-row > .icon-btn { grid-area: del; align-self: center; }
+        }
+
+        /* --- CELULAR --- */
+        @media (max-width: 480px) {
+            .container { padding: 16px 12px 24px; }
+            .app-header { margin-bottom: 18px; }
+            .card > summary { padding: 14px; gap: 9px; }
+            .card-body { padding: 0 14px 14px; }
+            .add-row { grid-template-columns: 1fr auto; margin: 0 -14px; padding: 10px 14px 12px; }
+            .add-row .input { grid-column: 1 / -1; }
+            .player-row { gap: 8px; padding-left: 8px; }
+            .star { font-size: 1.05rem; padding: 8px 2px; }
+            .icon-btn { width: 34px; height: 40px; }
+            .generate-bar { margin: 0 -12px 14px; padding-left: 12px; padding-right: 12px; }
+            .rule-row { gap: 6px; }
+            .rule-type { min-width: 40px; }
+            .rule-num { min-width: 14px; }
+            .segmented label { padding: 0 8px; font-size: 0.85rem; }
+            .modal { align-items: flex-end; padding: 10px; }
+            .modal-actions .btn { flex: 1; }
+        }
+        @media (max-width: 360px) {
+            .signature { display: none; }
+            .grid-2 { gap: 10px; }
+            .star { font-size: 0.98rem; padding: 8px 1px; }
+            .player-row { gap: 6px; }
+            .stepper button { width: 36px; }
+            .segmented label { font-size: 0.8rem; padding: 0 6px; }
+            .card-summary { font-size: 0.76rem; }
+            .hide-narrow { display: none; }
+            .add-row .btn { width: 44px; padding: 0; }
+            .add-row .btn-text { display: none; }
+            .chip { padding: 2px 8px; }
+        }
+
+
+        /* ===== ABERTURA "TIME CERTO" (v16): cena de esporte sorteada + botão para entrar ===== */
+        /* traço das bolas desenhadas (vale também dentro dos desenhos reaproveitados com <use>) */
+        symbol .stroke { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+        #tcSplash { position: fixed; inset: 0; z-index: 500; background: var(--bg); color: var(--text); overflow: hidden; }
+        #tcSplash.leaving { animation: tc-leave .45s ease forwards; pointer-events: none; }
+        @keyframes tc-leave { to { opacity: 0; transform: scale(1.04); visibility: hidden; } }
+        #tcSplash .tc-stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 24px; }
+        body.app-loading .container { opacity: 0; }
+        #tcSplash .container.app-enter { animation: app-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+        @keyframes app-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+        #tcSplash .stroke { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+        #tcSplash svg { overflow: visible; display: block; }
+        #tcSplash .splash { position: relative; display: flex; flex-direction: column; align-items: center; transition: opacity .5s ease, transform .5s ease; }
+        #tcSplash .splash.out { opacity: 0; transform: scale(1.04); }
+        #tcSplash .skip { position: fixed; top: calc(14px + env(safe-area-inset-top)); right: 16px; z-index: 5; padding: 8px 12px; border: none; background: none; color: var(--faint); font: inherit; font-size: .85rem; cursor: pointer; }
+
+        /* Quadra */
+        #tcSplash .court { position: relative; width: 320px; height: 187px; }
+        #tcSplash .court > svg { position: absolute; inset: 0; }
+        #tcSplash .draw { stroke-dasharray: 260; stroke-dashoffset: 260; animation: tc-draw .8s ease forwards; }
+        #tcSplash .prop { color: var(--faint); opacity: 0; animation: tc-fade .5s ease .7s forwards; }
+        #tcSplash .ground { stroke: var(--line); }
+        #tcSplash .shadow { fill: var(--line); transform-box: fill-box; transform-origin: center; }
+        #tcSplash .shake { animation: tc-shake .5s ease-out; transform-box: fill-box; transform-origin: left center; }
+        #tcSplash .swish { animation: tc-swish .45s ease-out; transform-box: fill-box; transform-origin: top center; }
+
+        /* Bola (HTML, para poder voar até o título) */
+        #tcSplash .ball { position: absolute; left: 0; top: 0; z-index: 0; transition: opacity .8s ease; color: var(--accent); will-change: transform; }
+        #tcSplash .ball .rot, #tcSplash .ball svg { width: 100%; height: 100%; }
+        #tcSplash .ball.behind { opacity: .38; }   /* ao fundo do título */
+        @media (prefers-color-scheme: dark) { #tcSplash .ball.behind { opacity: .62; } }
+
+        /* Jogadores embaralhando e formando os times */
+        #tcSplash .players { position: relative; width: 180px; height: 48px; margin-top: 6px; }
+        #tcSplash .dot { position: absolute; left: 0; top: 0; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: var(--faint); opacity: 0;
+               animation: tc-shuffle 3s cubic-bezier(.5,0,.2,1) .6s both; }
+
+        /* Título, slogan e botão */
+        #tcSplash .title { position: relative; z-index: 1; display: flex; justify-content: center; align-items: center; margin: 14px 0 0; font-size: 2.3rem; font-weight: 800; letter-spacing: -0.035em; line-height: 1; }
+        #tcSplash .title .ch { display: inline-block; opacity: 0; transform: translateY(14px); animation: tc-letter .5s cubic-bezier(.2,.8,.2,1) forwards; animation-play-state: paused; }
+        #tcSplash .slot { position: absolute; left: 50%; top: 50%; width: 1.625em; height: 1.625em; transform: translate(-50%, -50%); pointer-events: none; }
+        #tcSplash .sub { margin: 12px 0 0; font-size: .95rem; color: var(--muted); text-align: center; opacity: 0; }
+        #tcSplash .go { margin-top: 28px; height: 52px; padding: 0 26px; border: none; border-radius: 999px; background: var(--accent); color: var(--accent-text); font: inherit; font-size: 1rem; font-weight: 650;
+              display: inline-flex; align-items: center; gap: 10px; cursor: pointer; opacity: 0; pointer-events: none; box-shadow: 0 10px 26px rgba(79,70,229,.3); }
+        #tcSplash .go .arrow { display: inline-block; transition: transform .2s; }
+        #tcSplash .go.show { pointer-events: auto; animation: tc-fade-up .5s ease forwards, tc-breathe 2.4s ease-in-out .6s infinite; }
+        #tcSplash .go:active .arrow { transform: translateX(4px); }
+        #tcSplash .author { margin-top: 18px; font-size: .75rem; color: var(--faint); opacity: 0; }
+        #tcSplash .show-up { animation: tc-fade-up .6s ease forwards; }
+
+        @keyframes tc-draw { to { stroke-dashoffset: 0; } }
+        @keyframes tc-fade { to { opacity: 1; } }
+        @keyframes tc-letter { to { opacity: 1; transform: none; } }
+        @keyframes tc-fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+        @keyframes tc-breathe { 0%, 100% { box-shadow: 0 10px 26px rgba(79,70,229,.25); } 50% { box-shadow: 0 10px 32px rgba(79,70,229,.5); } }
+        @keyframes tc-shake { 0% { transform: none; } 30% { transform: translateX(5px) scaleX(1.12); } 60% { transform: translateX(-1px); } 100% { transform: none; } }
+        @keyframes tc-swish { 0% { transform: none; } 35% { transform: scaleY(1.25) scaleX(.92); } 70% { transform: scaleY(.95); } 100% { transform: none; } }
+        @keyframes tc-shuffle {
+            0%   { opacity: 0; transform: translate(var(--x0), var(--y0)) scale(.3); }
+            18%  { opacity: 1; transform: translate(var(--x0), var(--y0)) scale(1); background: var(--faint); }
+            50%  { transform: translate(var(--xm), var(--ym)) scale(.9); background: var(--faint); }
+            80%  { transform: translate(var(--x1), var(--y1)) scale(1.15); background: var(--c); }
+            100% { opacity: 1; transform: translate(var(--x1), var(--y1)) scale(1); background: var(--c); }
+        }
+
+
+        /* Onomatopeia do ponto */
+        #tcSplash .pop { position: absolute; z-index: 3; transform: translate(-50%, -50%); pointer-events: none; animation: tc-pop-life 1.4s ease forwards; }
+        #tcSplash .pop-text { position: relative; display: block; font-size: 1.7rem; font-weight: 900; font-style: italic; letter-spacing: -0.02em; white-space: nowrap;
+                    color: #F59E0B; -webkit-text-stroke: 1.5px var(--bg); paint-order: stroke fill; transform: rotate(-8deg);
+                    text-shadow: 0 3px 0 rgba(245, 158, 11, .25); }
+        #tcSplash .burst { position: absolute; left: 50%; top: 50%; width: 120%; height: 160%; transform: translate(-50%, -50%) rotate(-8deg);
+                 background: repeating-conic-gradient(from 0deg, rgba(245,158,11,.35) 0deg 6deg, transparent 6deg 30deg);
+                 -webkit-mask: radial-gradient(closest-side, transparent 55%, #000 58%, #000 90%, transparent 100%);
+                         mask: radial-gradient(closest-side, transparent 55%, #000 58%, #000 90%, transparent 100%);
+                 animation: tc-burst .5s ease-out forwards; }
+        @keyframes tc-pop-life {
+            0%   { opacity: 0; transform: translate(-50%, -50%) scale(.3); }
+            18%  { opacity: 1; transform: translate(-50%, -50%) scale(1.18); }
+            30%  { transform: translate(-50%, -50%) scale(.96); }
+            40%  { transform: translate(-50%, -50%) scale(1); }
+            80%  { opacity: 1; transform: translate(-50%, -58%) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -70%) scale(.95); }
+        }
+        @keyframes tc-burst { from { opacity: 0; transform: translate(-50%, -50%) rotate(-8deg) scale(.4); } 40% { opacity: 1; } to { opacity: 0; transform: translate(-50%, -50%) rotate(-8deg) scale(1.35); } }
+
+
+
+        /* Efeitos de passar o mouse: só em aparelhos com mouse (no celular ficavam "presos" após o toque) */
+        @media (hover: hover) {
+            .btn-primary:hover { background: var(--accent-hover); }
+            .btn-secondary:hover { background: var(--surface-2); }
+            .btn-danger:hover { filter: brightness(0.92); }
+            .icon-btn:hover { background: var(--surface-2); color: var(--text); }
+            .icon-btn.danger:hover { background: var(--danger-soft); color: var(--danger); }
+            .link-btn:hover { color: var(--danger); }
+            .stepper button:hover { background: var(--surface-2); color: var(--text); }
+            .player-row:hover { background: var(--surface-2); }
+            .star:hover { transform: scale(1.15); }
+        }
+    </style>
+</head>
+<body class="app-loading">
+    <!-- ABERTURA "TIME CERTO" (v16) -->
+    <div id="tcSplash" aria-label="Abertura">
+        <svg width="0" height="0" style="position:absolute">
+    <defs>
+        <symbol id="b-volei" viewBox="0 0 24 24"><g class="stroke" stroke-width="1.7">
+            <circle cx="12" cy="12" r="9.5"/>
+            <path d="M12 12a8.5 8.5 0 0 0 8.6 4.1"/>
+            <path d="M7.3 13.6a12.5 12.5 0 0 0 9 6.6"/>
+            <path d="M12 12a8.5 8.5 0 0 0-7.9 5.2"/>
+            <path d="M13 7.1a12.5 12.5 0 0 0-10.3 4.3"/>
+            <path d="M12 12a8.5 8.5 0 0 0-.6-9.4"/>
+            <path d="M15.8 15.4a12.5 12.5 0 0 0 1.3-11.1"/>
+        </g></symbol>
+        <symbol id="b-futebol" viewBox="0 0 24 24">
+            <clipPath id="clipFut"><circle cx="12" cy="12" r="9.5"/></clipPath>
+            <g clip-path="url(#clipFut)" fill="currentColor"><polygon points="16.00,6.50 14.76,2.70 18.00,0.35 21.23,2.70 19.99,6.50"/><polygon points="18.47,14.10 21.70,11.75 24.93,14.10 23.70,17.90 19.70,17.90"/><polygon points="12.00,18.80 15.23,21.15 14.00,24.95 10.00,24.95 8.77,21.15"/><polygon points="5.53,14.10 4.30,17.90 0.30,17.90 -0.93,14.10 2.30,11.75"/><polygon points="8.00,6.50 4.01,6.50 2.77,2.70 6.00,0.35 9.24,2.70"/></g>
+            <polygon points="12.00,8.40 15.42,10.89 14.12,14.91 9.88,14.91 8.58,10.89" fill="currentColor" stroke="currentColor" stroke-width=".6" stroke-linejoin="round"/>
+            <path class="stroke" d="M12.00 8.40L12.00 5.70M12.00 5.70L16.00 6.50M12.00 5.70L8.00 6.50M15.42 10.89L17.99 10.05M17.99 10.05L18.47 14.10M17.99 10.05L16.00 6.50M14.12 14.91L15.70 17.10M15.70 17.10L12.00 18.80M15.70 17.10L18.47 14.10M9.88 14.91L8.30 17.10M8.30 17.10L5.53 14.10M8.30 17.10L12.00 18.80M8.58 10.89L6.01 10.05M6.01 10.05L8.00 6.50M6.01 10.05L5.53 14.10" stroke-width="0.75"/>
+            <circle class="stroke" cx="12" cy="12" r="9.5" stroke-width="1.5"/>
+        </symbol>
+        <symbol id="b-basquete" viewBox="0 0 24 24"><g class="stroke" stroke-width="1.8">
+            <circle cx="12" cy="12" r="9.5"/>
+            <path d="M12 2.5v19M2.5 12h19M5.3 5.2c2.8 2.8 2.8 10.8 0 13.6M18.7 5.2c-2.8 2.8-2.8 10.8 0 13.6"/>
+        </g></symbol>
+        <symbol id="b-tenis" viewBox="0 0 24 24"><g class="stroke" stroke-width="1.9">
+            <circle cx="12" cy="12" r="9.5"/>
+            <path d="M5 5.6c3.6 3.4 3.6 9.4 0 12.8M19 5.6c-3.6 3.4-3.6 9.4 0 12.8"/>
+        </g></symbol>
+    </defs>
+</svg>
+        <button class="skip" id="tcSkip">Pular</button>
+        <div class="tc-stage" id="tcStage"></div>
+    </div>
+    <script>
+    (function () {
+
+/* =====================================================================
+   CENAS POR ESPORTE
+   Coordenadas no desenho da quadra (240 × 140). Chão em y = 122.
+   Trajetória da bola em trechos:
+     arc  -> parábola (h = altura extra; apex: termina no ponto mais alto)
+     roll -> rolando no chão
+     fall -> queda livre (acelera)
+   ===================================================================== */
+const SPORTS = {
+    volei: {
+        ball: "b-volei", size: 26,
+        props: `
+            <line class="stroke draw ground" x1="20" y1="122" x2="220" y2="122" stroke-width="2"/>
+            <g class="prop">
+                <line class="stroke" x1="120" y1="122" x2="120" y2="58" stroke-width="2.5"/>
+                <rect x="116" y="58" width="8" height="26" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <path class="stroke" d="M116 64.5h8M116 71h8M116 77.5h8" stroke-width="1"/>
+            </g>`,
+        start: [40, 109],
+        path: [
+            { arc: [200, 109], h: 80, d: 1.0 },
+            { arc: [56, 60], apex: true, d: 0.75 },
+            { arc: [184, 109], h: 6, d: 0.42, pop: "Ponto!!" },
+            { arc: [214, 66], apex: true, d: 0.5 }
+        ]
+    },
+    futebol: {
+        ball: "b-futebol", size: 24,
+        props: `
+            <line class="stroke draw ground" x1="14" y1="122" x2="230" y2="122" stroke-width="2"/>
+            <g class="prop">
+                <path class="stroke" d="M208 122V70h20" stroke-width="2.8"/>
+                <g id="goalNet"><path class="stroke" d="M210 72l18 50M214 72l14 38M218 72l10 26M222 72l6 14M208 86l20 0M208 100l20 0M208 114l20 0" stroke-width=".9" opacity=".7"/></g>
+            </g>`,
+        start: [24, 110],
+        path: [
+            { roll: [92, 110], d: 0.8 },
+            { arc: [214, 98], h: 38, d: 0.9, after: "goalNet:shake", pop: "Gooool!", popAt: [168, 60] },
+            { arc: [218, 110], h: 3, d: 0.3 },
+            { roll: [222, 110], d: 0.3 }
+        ]
+    },
+    basquete: {
+        ball: "b-basquete", size: 26,
+        props: `
+            <line class="stroke draw ground" x1="14" y1="122" x2="230" y2="122" stroke-width="2"/>
+            <g class="prop">
+                <path class="stroke" d="M224 122V40h-16" stroke-width="2.5"/>
+                <line class="stroke" x1="206" y1="26" x2="206" y2="58" stroke-width="3"/>
+                <line x1="180" y1="52" x2="204" y2="52" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+                <g id="hoopNet"><path class="stroke" d="M181 52l5 18h12l5-18M186 70l-2-9M198 70l2-9M188 52l2 18M196 52l-2 18" stroke-width=".9" opacity=".75"/></g>
+            </g>`,
+        start: [46, 109],
+        path: [
+            { arc: [48, 109], h: 34, d: 0.5 },
+            { arc: [50, 109], h: 34, d: 0.5 },
+            { arc: [56, 74], apex: true, d: 0.35 },
+            { arc: [192, 42], h: 58, d: 1.05 },
+            { fall: [192, 86], d: 0.32, after: "hoopNet:swish", pop: "Chuááá!", popAt: [150, 22] },
+            { fall: [190, 109], d: 0.2 },
+            { arc: [176, 109], h: 14, d: 0.42 }
+        ]
+    },
+    tenis: {
+        ball: "b-tenis", size: 17,
+        props: `
+            <line class="stroke draw ground" x1="10" y1="122" x2="230" y2="122" stroke-width="2"/>
+            <g class="prop">
+                <line class="stroke" x1="120" y1="122" x2="120" y2="94" stroke-width="2.5"/>
+                <rect x="117" y="94" width="6" height="28" fill="none" stroke="currentColor" stroke-width="1.2"/>
+                <path class="stroke" d="M117 101h6M117 108h6M117 115h6" stroke-width=".8"/>
+            </g>`,
+        start: [28, 46],
+        path: [
+            { arc: [168, 113.5], h: 14, d: 0.62 },
+            { arc: [222, 74], h: 16, d: 0.42 },
+            { arc: [68, 113.5], h: 30, d: 0.78, pop: "Ponto!!" },
+            { arc: [118, 40], apex: true, d: 0.55 }
+        ]
+    }
+};
+
+const K = 320 / 240;           // escala do desenho para pixels
+const SCENE_START = 0.6;       // s: quando a bola começa a se mexer
+const stage = document.getElementById("tcStage");
+let timers = [], current = null, lastSport = null;
+
+const lerp = (a, b, u) => a + (b - a) * u;
+const easeInOut = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+const easeOut = u => 1 - Math.pow(1 - u, 3);
+
+/* Gera a trajetória ponto a ponto (60 quadros por segundo) */
+function buildTrajectory(sport) {
+    const r = sport.size / 2;
+    let [x, y] = sport.start, t = 0, rot = 0;
+    const pts = [{ t, x, y, rot }], events = [];
+    for (const seg of sport.path) {
+        const type = seg.arc ? "arc" : seg.roll ? "roll" : "fall";
+        const [x1, y1] = seg[type];
+        const x0 = x, y0 = y;
+        const h = seg.apex ? (y0 - y1) / 4 : (seg.h || 0);
+        const n = Math.max(2, Math.ceil(seg.d * 60));
+        for (let i = 1; i <= n; i++) {
+            const u = i / n;
+            let nx = lerp(x0, x1, u), ny;
+            if (type === "arc") ny = lerp(y0, y1, u) - 4 * h * u * (1 - u);
+            else if (type === "fall") ny = y0 + (y1 - y0) * u * u;
+            else ny = lerp(y0, y1, u);
+            rot += ((nx - x) / r) * 57.3 + (type === "roll" ? 0 : 2.2);   // rola conforme anda + giro leve no ar
+            x = nx; y = ny;
+            pts.push({ t: t + seg.d * u, x, y, rot });
+        }
+        t += seg.d;
+        if (seg.after) events.push({ t, what: seg.after });
+    }
+    return { pts, total: t, end: { x, y, rot }, groundY: 122 - r };
+}
+
+function buildPlayers(root) {
+    const colors = ["#6366F1", "#14B8A6", "#F59E0B"];
+    const W = 180, H = 48;
+    const order = [0,1,2,3,4,5,6,7,8].sort(() => Math.random() - 0.5);
+    let html = "";
+    for (let i = 0; i < 9; i++) {
+        const team = order[i] % 3, slot = Math.floor(order[i] / 3);
+        html += `<span class="dot" style="--x0:${Math.round(Math.random()*W)}px;--y0:${Math.round(Math.random()*H)}px;` +
+                `--xm:${Math.round(Math.random()*W)}px;--ym:${Math.round(Math.random()*H)}px;` +
+                `--x1:${30 + team*60 + (slot-1)*15}px;--y1:${H/2}px;--c:${colors[team]};animation-delay:${(0.6 + i*0.06).toFixed(2)}s"></span>`;
+    }
+    root.querySelector(".players").innerHTML = html;
+}
+
+function pickSport(choice) {
+    if (choice !== "random") return choice;
+    let last = lastSport;
+    try { last = last || localStorage.getItem("tcUltimaAbertura"); } catch (e) {}
+    const keys = Object.keys(SPORTS).filter(k => k !== last);   // nunca repete a da vez anterior
+    const pick = keys[Math.floor(Math.random() * keys.length)];
+    try { localStorage.setItem("tcUltimaAbertura", pick); } catch (e) {}
+    return pick;
+}
+
+function play(choice) {
+    timers.forEach(clearTimeout); timers = [];
+    const key = pickSport(choice); lastSport = key;
+    const sport = SPORTS[key];
+    const traj = buildTrajectory(sport);
+    const px = sport.size * K;
+
+    stage.innerHTML = `
+        <div class="splash" id="splash">
+            <div class="court">
+                <svg width="320" height="187" viewBox="0 0 240 140" aria-hidden="true">
+                    ${sport.props}
+                    <ellipse class="shadow" id="shadow" cx="0" cy="123" rx="${(sport.size*0.42).toFixed(1)}" ry="2.4"/>
+                </svg>
+                <div class="ball" id="ball" style="width:${px}px;height:${px}px"><div class="rot" id="rot"><svg viewBox="0 0 24 24"><use href="#${sport.ball}"/></svg></div></div>
+            </div>
+            <div class="players"></div>
+            <h1 class="title"><span class="slot" id="slot"></span><span id="titleText">Time Certo</span></h1>
+            <p class="sub" id="sub">Sorteio justo e equilibrado, do seu jeito.</p>
+            <button class="go" id="go">Começar a sortear <span class="arrow">→</span></button>
+            <div class="author" id="author">Autor: Diego M.</div>
+        </div>`;
+
+    const root = document.getElementById("splash");
+    buildPlayers(root);
+    const ball = document.getElementById("ball"), rotEl = document.getElementById("rot"), shadow = document.getElementById("shadow");
+
+    // Troca de bola / jogada do esporte
+    const total = traj.total * 1000, delay = SCENE_START * 1000;
+    const pos = p => `translate(${(p.x * K - px / 2).toFixed(2)}px, ${(p.y * K - px / 2).toFixed(2)}px)`;
+    ball.animate(traj.pts.map(p => ({ offset: p.t / traj.total, transform: pos(p) })), { duration: total, delay, fill: "both" });
+    rotEl.animate(traj.pts.map(p => ({ offset: p.t / traj.total, transform: `rotate(${p.rot.toFixed(1)}deg)` })), { duration: total, delay, fill: "both" });
+    shadow.animate(traj.pts.map(p => {
+        const lift = Math.max(0, traj.groundY - p.y);
+        const s = Math.max(0.3, 1 - lift / 110);
+        return { offset: p.t / traj.total, transform: `translateX(${p.x.toFixed(1)}px) scale(${s.toFixed(3)})`, opacity: (0.25 + 0.7 * s).toFixed(2) };
+    }), { duration: total, delay, fill: "both" });
+
+    // Efeitos da jogada: rede do gol balança, redinha da cesta mexe
+    let tt = 0;
+    sport.path.forEach(seg => {
+        tt += seg.d;
+        const end = seg.arc || seg.roll || seg.fall;
+        if (seg.after) {
+            const [id, cls] = seg.after.split(":");
+            timers.push(setTimeout(() => {
+                const el = document.getElementById(id);
+                if (el) { el.classList.remove(cls); void el.getBBox(); el.classList.add(cls); }
+            }, (SCENE_START + tt) * 1000));
+        }
+        // Onomatopeia no ponto: "Ponto!!", "Gooool!", "Chuááá!"
+        if (seg.pop) {
+            const at = seg.popAt || [end[0], end[1] - 46];
+            timers.push(setTimeout(() => showPop(seg.pop, at), (SCENE_START + tt) * 1000));
+        }
+    });
+
+    // Título letra por letra, pouco antes da bola voar
+    const flyAt = SCENE_START + traj.total + 0.35;
+    const titleEl = document.getElementById("titleText");
+    titleEl.innerHTML = [...titleEl.textContent].map((ch, i) =>
+        `<span class="ch" style="animation-delay:${(flyAt - 0.3 + i * 0.04).toFixed(2)}s;animation-play-state:running">${ch === " " ? "&nbsp;" : ch}</span>`).join("");
+
+    // Voo suave até o título
+    const S = { traj, px, ball, rotEl, shadow, landed: false };
+    current = S;
+    timers.push(setTimeout(() => fly(S, 1400), flyAt * 1000));
+    document.getElementById("go").addEventListener("click", enterApp);
+    document.getElementById("tcSkip").style.visibility = "visible";
+}
+
+function showPop(text, at) {
+    const court = document.querySelector(".court");
+    if (!court) return;
+    const el = document.createElement("div");
+    el.className = "pop";
+    el.innerHTML = `<span class="burst"></span><span class="pop-text">${text}</span>`;
+    const x = Math.min(Math.max(at[0] * K, 70), 250), y = Math.max(at[1] * K, 18);
+    el.style.left = x + "px";
+    el.style.top = y + "px";
+    court.appendChild(el);
+    setTimeout(() => el.remove(), 1500);
+}
+
+function slotTarget(S) {
+    const court = S.ball.parentElement.getBoundingClientRect();
+    const slot = document.getElementById("slot").getBoundingClientRect();
+    return { x: slot.left + slot.width / 2 - court.left, y: slot.top + slot.height / 2 - court.top, s: slot.width / S.px };
+}
+
+function fly(S, duration) {
+    const { traj, px, ball, rotEl, shadow } = S;
+    shadow.animate([{ opacity: getComputedStyle(shadow).opacity }, { opacity: 0 }], { duration: 400, fill: "forwards" });
+    const x0 = traj.end.x * K, y0 = traj.end.y * K;
+    const T = slotTarget(S);
+    const lift = 70;                       // quanto a bola sobe antes de descer até o título
+    const frames = [], rframes = [], N = 84;
+    for (let i = 0; i <= N; i++) {
+        const u = easeInOut(i / N);
+        const x = lerp(x0, T.x, u);
+        const y = lerp(y0, T.y, u) - 4 * lift * u * (1 - u);
+        const s = lerp(1, T.s, u);
+        frames.push({ offset: i / N, transform: `translate(${(x - px/2).toFixed(2)}px, ${(y - px/2).toFixed(2)}px) scale(${s.toFixed(3)})` });
+        rframes.push({ offset: i / N, transform: `rotate(${(traj.end.rot + 420 * easeOut(i / N)).toFixed(1)}deg)` });
+    }
+    ball.getAnimations().forEach(a => a.cancel());
+    rotEl.getAnimations().forEach(a => a.cancel());
+    ball.animate(frames, { duration, fill: "forwards" });
+    rotEl.animate(rframes, { duration, fill: "forwards" });
+    timers.push(setTimeout(() => land(S, false), duration - 50));
+}
+
+// Pousou: a bola fica ao fundo do título, girando devagar; aparecem slogan, botão e autor
+function land(S, instant) {
+    if (S.landed) return;
+    S.landed = true;
+    const a = S.traj.end.rot + 420;
+    S.rotEl.getAnimations().forEach(x => x.cancel());
+    S.rotEl.animate([{ transform: `rotate(${a}deg)` }, { transform: `rotate(${a + 360}deg)` }], { duration: 9000, iterations: Infinity });
+    S.ball.classList.add("behind");
+    document.getElementById("tcSkip").style.visibility = "hidden";
+    const show = (id, cls, ms) => {
+        if (instant) document.getElementById(id).classList.add(cls);
+        else timers.push(setTimeout(() => document.getElementById(id).classList.add(cls), ms));
+    };
+    show("sub", "show-up", 0);
+    show("go", "show", 350);
+    show("author", "show-up", 600);
+}
+
+// "Pular": adianta a animação até o final (bola no título e botão na tela)
+function skipAnimation() {
+    const S = current;
+    if (!S || S.landed) return;
+    timers.forEach(clearTimeout); timers = [];
+    // termina na hora as animações da quadra, dos jogadores e do título
+    document.getElementById("splash").getAnimations({ subtree: true }).forEach(a => {
+        const tg = a.effect && a.effect.target;
+        if (tg === S.ball || tg === S.rotEl) return;
+        try { a.finish(); } catch (e) { /* animações infinitas */ }
+    });
+    S.shadow.getAnimations().forEach(a => a.cancel());
+    S.shadow.style.opacity = 0;
+    // coloca a bola direto no título
+    const T = slotTarget(S);
+    S.ball.getAnimations().forEach(a => a.cancel());
+    S.ball.animate([{ transform: `translate(${(T.x - S.px/2).toFixed(2)}px, ${(T.y - S.px/2).toFixed(2)}px) scale(${T.s.toFixed(3)})` }],
+                   { duration: 0, fill: "forwards" });
+    land(S, true);
+}
+
+function enterApp() {
+    timers.forEach(clearTimeout); timers = [];
+    const overlay = document.getElementById("tcSplash");
+    if (!overlay) return;
+    overlay.classList.add("leaving");
+    document.body.classList.remove("app-loading");
+    const c = document.querySelector(".container");
+    if (c) c.classList.add("app-enter");
+    setTimeout(() => overlay.remove(), 480);
+}
+
+document.getElementById("tcSkip").addEventListener("click", skipAnimation);
+// Com "reduzir movimento" ligado no celular, entra direto no app
+const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (reduce) enterApp(); else play("random");
+
+    })();
+    </script>
+    <div class="container">
+
+        <header class="app-header">
+            <div class="logo"><i class="ic ic-ball"></i></div>
+            <div>
+                <h1 class="app-title">Time Certo</h1>
+                <p class="app-subtitle">Sorteio justo e equilibrado, do seu jeito.</p>
+            </div>
+            <span class="signature">by DMC · v1.0</span>
+        </header>
+
+        <!-- 1. JOGADORES -->
+        <details class="card" id="playerSection">
+            <summary>
+                <span class="step">1</span>
+                <span class="card-title">Jogadores</span>
+                <span class="card-summary" id="sumPlayers"></span>
+                <i class="ic ic-chevron chev"></i>
+            </summary>
+            <div class="card-body">
+                <div class="add-row">
+                    <input type="text" id="playerName" class="input" placeholder="Nome do jogador" autocomplete="off" enterkeyhint="done">
+                    <div class="segmented">
+                        <input type="radio" id="genderMan" name="playerGender" value="1" checked>
+                        <label for="genderMan">👨 Homem</label>
+                        <input type="radio" id="genderWoman" name="playerGender" value="2">
+                        <label for="genderWoman">👩 Mulher</label>
+                    </div>
+                    <button onclick="addPlayer()" class="btn btn-primary" aria-label="Adicionar jogador">
+                        <i class="ic ic-plus"></i><span class="btn-text">Adicionar</span>
+                    </button>
+                </div>
+
+                <div id="playerList" class="player-list"></div>
+
+                <div class="card-footer">
+                    <div class="chips" id="totalPlayers"></div>
+                    <button class="link-btn" id="resetPlayersBtn" onclick="resetPlayers()">
+                        <i class="ic ic-trash"></i> Remover todos
+                    </button>
+                </div>
+            </div>
+        </details>
+
+        <!-- 2. CONFIGURAÇÃO -->
+        <details class="card" id="configSection">
+            <summary>
+                <span class="step">2</span>
+                <span class="card-title">Configuração</span>
+                <span class="card-summary" id="sumConfig"></span>
+                <i class="ic ic-chevron chev"></i>
+            </summary>
+            <div class="card-body">
+                <div class="group-title">Capacidade</div>
+                <div class="grid-2">
+                    <div>
+                        <label class="field-label" for="numTeams">Nº de times <span class="req">*</span></label>
+                        <div class="stepper">
+                            <button type="button" onclick="stepValue('numTeams', -1)" aria-label="Diminuir times"><i class="ic ic-minus"></i></button>
+                            <input type="number" id="numTeams" min="1" inputmode="numeric" placeholder="Ex: 3">
+                            <button type="button" onclick="stepValue('numTeams', 1)" aria-label="Aumentar times"><i class="ic ic-plus"></i></button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="field-label" for="sizeTeam">Jogadores por time <span class="req">*</span></label>
+                        <div class="stepper">
+                            <button type="button" onclick="stepValue('sizeTeam', -1)" aria-label="Diminuir jogadores por time"><i class="ic ic-minus"></i></button>
+                            <input type="number" id="sizeTeam" min="1" inputmode="numeric" placeholder="Ex: 6">
+                            <button type="button" onclick="stepValue('sizeTeam', 1)" aria-label="Aumentar jogadores por time"><i class="ic ic-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+                <p id="capacityError" class="field-error-msg"></p>
+                <p class="req-note"><span class="req">*</span> Campos obrigatórios</p>
+
+                <div class="group-title">Mínimo por time <small>· opcional</small></div>
+                <div class="grid-2">
+                    <div>
+                        <label class="field-label" for="minMen">👨 Homens</label>
+                        <div class="stepper">
+                            <button type="button" onclick="stepValue('minMen', -1)" aria-label="Diminuir mínimo de homens"><i class="ic ic-minus"></i></button>
+                            <input type="number" id="minMen" min="0" value="0" inputmode="numeric">
+                            <button type="button" onclick="stepValue('minMen', 1)" aria-label="Aumentar mínimo de homens"><i class="ic ic-plus"></i></button>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="field-label" for="minWomen">👩 Mulheres</label>
+                        <div class="stepper">
+                            <button type="button" onclick="stepValue('minWomen', -1)" aria-label="Diminuir mínimo de mulheres"><i class="ic ic-minus"></i></button>
+                            <input type="number" id="minWomen" min="0" value="0" inputmode="numeric">
+                            <button type="button" onclick="stepValue('minWomen', 1)" aria-label="Aumentar mínimo de mulheres"><i class="ic ic-plus"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group-title">Modo de sorteio</div>
+                <div class="segmented">
+                    <input type="radio" name="modeDistribution" id="modeRandom" value="random" checked>
+                    <label for="modeRandom"><i class="ic ic-dice"></i> Aleatório</label>
+                    <input type="radio" name="modeDistribution" id="modeBalance" value="balance">
+                    <label for="modeBalance"><i class="ic ic-scale"></i> Habilidade</label>
+                </div>
+                <p class="hint" id="hintMode"></p>
+
+                <div class="group-title">Formação dos times</div>
+                <div class="segmented">
+                    <input type="radio" name="distributionType" id="typeFull" value="full_teams" checked>
+                    <label for="typeFull">Times completos</label>
+                    <input type="radio" name="distributionType" id="typeBalanced" value="balanced">
+                    <label for="typeBalanced">Tamanho equilibrado</label>
+                </div>
+                <p class="hint" id="hintFormation"></p>
+            </div>
+        </details>
+
+        <!-- 3. REGRAS -->
+        <details class="card" id="rulesSection">
+            <summary>
+                <span class="step">3</span>
+                <span class="card-title">Regras</span>
+                <span class="card-summary" id="sumRules"></span>
+                <i class="ic ic-chevron chev"></i>
+            </summary>
+            <div class="card-body">
+                <p class="hint" style="margin: 0 2px 12px;">Toque no ícone da regra para alternar: <i class="ic ic-link" style="color: var(--accent); vertical-align: -0.2em;"></i> <b>juntos</b> ou <i class="ic ic-apart" style="color: var(--danger); vertical-align: -0.2em;"></i> <b>separados</b>.</p>
+                <div id="rulesList"></div>
+                <button onclick="addRule()" class="btn btn-secondary btn-block">
+                    <i class="ic ic-plus"></i> Adicionar regra
+                </button>
+                <div class="card-footer" id="rulesFooter">
+                    <span></span>
+                    <button class="link-btn" onclick="resetRules()">
+                        <i class="ic ic-trash"></i> Remover todas
+                    </button>
+                </div>
+            </div>
+        </details>
+
+        <!-- GERAR -->
+        <div class="generate-bar">
+            <button onclick="generateTeams()" class="btn btn-primary btn-lg btn-block btn-generate">
+                <i class="ic ic-dice"></i> Gerar times
+            </button>
+        </div>
+
+        <!-- 4. RESULTADO -->
+        <section class="card" id="resultSection" hidden>
+            <div class="card-body" style="padding-top: 18px;">
+                <div class="result-head">
+                    <span class="result-title">Resultado</span>
+                    <span class="result-meta" id="resultMeta"></span>
+                </div>
+                <div id="result"></div>
+                <div class="result-actions">
+                    <button onclick="copyTeams()" class="btn btn-secondary btn-copy">
+                        <i class="ic ic-copy"></i> <span>Copiar</span>
+                    </button>
+                    <button onclick="shareTeams()" class="btn btn-primary">
+                        <i class="ic ic-share"></i> Compartilhar
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- HISTÓRICO -->
+        <details class="card" id="historySection">
+            <summary>
+                <span class="step"><i class="ic ic-history"></i></span>
+                <span class="card-title">Histórico</span>
+                <span class="card-summary" id="sumHistory"></span>
+                <i class="ic ic-chevron chev"></i>
+            </summary>
+            <div class="card-body">
+                <div id="history"></div>
+                <div class="card-footer" id="historyFooter">
+                    <span></span>
+                    <button class="link-btn" onclick="resetHistory()">
+                        <i class="ic ic-trash"></i> Limpar histórico
+                    </button>
+                </div>
+            </div>
+        </details>
+
+        <footer class="app-footer">
+            <button class="link-btn" onclick="resetAll()">
+                <i class="ic ic-trash"></i> Limpar tudo<span class="hide-narrow">&nbsp;(jogadores, regras e configuração)</span>
+            </button>
+        </footer>
+    </div>
+
+    <!-- Caixa de edição de jogador -->
+    <div id="editPlayerModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+        <div class="modal-box">
+            <h2 class="modal-title" id="editTitle">Editar jogador</h2>
+            <div class="modal-field" style="margin-top: 14px;">
+                <label class="field-label" for="editName">Nome</label>
+                <input type="text" id="editName" class="input" placeholder="Nome do jogador" autocomplete="off">
+            </div>
+            <div class="modal-field">
+                <span class="field-label">Gênero</span>
+                <div class="segmented">
+                    <input type="radio" id="editGenderMan" name="editGender" value="1">
+                    <label for="editGenderMan">👨 Homem</label>
+                    <input type="radio" id="editGenderWoman" name="editGender" value="2">
+                    <label for="editGenderWoman">👩 Mulher</label>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeModal('editPlayerModal')">Cancelar</button>
+                <button class="btn btn-primary" id="saveEditButton">Salvar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Caixa de confirmação / aviso -->
+    <div id="dialogModal" class="modal" role="alertdialog" aria-modal="true" aria-labelledby="dialogTitle">
+        <div class="modal-box">
+            <h2 class="modal-title" id="dialogTitle"></h2>
+            <p class="modal-text" id="dialogText"></p>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" id="dialogCancel">Cancelar</button>
+                <button class="btn btn-primary" id="dialogOk">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        // --- Variáveis de Estado ---
+        let players = [];
+        let rules = [];
+        let history = [];
+        let lastResult = null;
+
+        const COLORS_RULES = [
+            "#007bff", "#28a745", "#dc3545", "#ffc107", "#17a2b8",
+            "#6610f2", "#e83e8c", "#fd7e14", "#20c997", "#6c757d"
+        ];
+        const TEAM_COLORS = ["#6366F1", "#14B8A6", "#F59E0B", "#F43F5E", "#0EA5E9", "#8B5CF6", "#10B981", "#F97316"];
+        const RULE_DISPLAY_TEXT = { together: "Juntos", apart: "Separados" };
+        const RULE_ICON = { together: '<i class="ic ic-link"></i>', apart: '<i class="ic ic-apart"></i>' };
+
+        // ----------------------------------------------------------------------
+        // # Algoritmos Fundamentais (Utils)
+        // ----------------------------------------------------------------------
+
+        /**
+         * Implementação do Algoritmo Fisher-Yates (Knuth) Shuffle.
+         * @param {Array} array - O array a ser embaralhado.
+         * @returns {Array} O array embaralhado.
+         */
+        function shuffleArray(array) {
+            let currentIndex = array.length, randomIndex;
+            while (currentIndex !== 0) {
+                randomIndex = Math.floor(Math.random() * currentIndex);
+                currentIndex--;
+                [array[currentIndex], array[randomIndex]] = [
+                    array[randomIndex], array[currentIndex]];
+            }
+            return array;
+        }
+        
+        // V6: Função para capitalizar nomes, incluindo nomes compostos (Ex: 'maria do carmo' -> 'Maria Do Carmo')
+        function capitalizeName(name) {
+            if (!name) return '';
+            return name.toLowerCase().split(' ').map(word => {
+                if (word.length === 0) return '';
+                // Mantém "da", "de", "do", "das", "dos" em minúsculas se for nome composto
+                if (['da', 'de', 'do', 'das', 'dos'].includes(word)) {
+                    return word;
+                }
+                return word.charAt(0).toUpperCase() + word.slice(1);
+            }).join(' ');
+        }
+
+        /**
+         * Calcula a pontuação (Score) total de um time.
+         * @param {Array<Object>} team - A lista de jogadores no time.
+         * @returns {number} O score total.
+         */
+        function calculateTeamScore(team) {
+            return team.reduce((sum, p) => sum + (p.stars || 0), 0);
+        }
+
+        /**
+         * Verifica se a alocação de um jogador no time é válida contra regras 'apart'.
+         * @param {Array<Object>} team - A lista de jogadores no time (incluindo o novo).
+         * @param {Array<Object>} apartRules - As regras de separação.
+         * @returns {boolean} True se o time é válido, False caso contrário.
+         */
+        function isTeamValid(team, apartRules) {
+            const teamNames = team.map(p => p.name);
+            for (const rule of apartRules) {
+                const playerAInTeam = teamNames.includes(rule.a);
+                const playerBInTeam = teamNames.includes(rule.b);
+                if (playerAInTeam && playerBInTeam) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        // ----------------------------------------------------------------------
+        // # Classe de Lógica de Sorteio (TeamBalancer) — v12 (lógica corrigida)
+        // ----------------------------------------------------------------------
+        //
+        // Como funciona:
+        // 1. Limpa as regras (ignora regras incompletas, duplicadas ou com jogador apagado).
+        // 2. Junta as regras "Juntos" em grupos (A+B e B+C viram o grupo {A, B, C}).
+        //    Cada grupo vira um "bloco" indivisível; jogadores sem regra são blocos de 1.
+        // 3. Calcula o tamanho exato de cada time conforme o Modo de Formação.
+        // 4. Sorteia quem fica de fora (excedentes) sem quebrar grupos e sem
+        //    tirar homens/mulheres necessários para os mínimos.
+        // 5. Distribui os blocos nos times com busca com retrocesso (backtracking):
+        //    se uma escolha leva a beco sem saída, desfaz e tenta outra.
+        //    Assim "Separados", "Juntos" e mínimos de gênero são SEMPRE respeitados.
+        // 6. No modo Habilidade, gera várias soluções válidas e fica com a de
+        //    menor diferença de estrelas entre os times.
+
+        class TeamBalancer {
+            /**
+             * @param {Array<Object>} players - Lista de jogadores.
+             * @param {Object} config - Configurações do sorteio.
+             * @param {Array<Object>} rules - Regras de agrupamento/separação.
+             */
+            constructor(players, config, rules) {
+                this.players = players;
+                this.config = config;
+
+                // Regras válidas: dois jogadores escolhidos, diferentes e ainda cadastrados
+                const names = new Set(players.map(p => p.name));
+                const seen = new Set();
+                this.rules = [];
+                (rules || []).forEach(r => {
+                    if (!r || !r.a || !r.b || r.a === r.b) return;
+                    if (!names.has(r.a) || !names.has(r.b)) return;
+                    if (r.type !== 'together' && r.type !== 'apart') return;
+                    const key = r.type + '|' + [r.a, r.b].sort().join('|');
+                    if (seen.has(key)) return;
+                    seen.add(key);
+                    this.rules.push(r);
+                });
+
+                this.apartRules = this.rules.filter(r => r.type === 'apart');
+                this.togetherRules = this.rules.filter(r => r.type === 'together');
+
+                // Mapa rápido de "Separados": nome -> conjunto de nomes proibidos
+                this.apartMap = {};
+                this.apartRules.forEach(r => {
+                    if (!this.apartMap[r.a]) this.apartMap[r.a] = new Set();
+                    if (!this.apartMap[r.b]) this.apartMap[r.b] = new Set();
+                    this.apartMap[r.a].add(r.b);
+                    this.apartMap[r.b].add(r.a);
+                });
+
+                this.totalMen = players.filter(p => p.gender === 1).length;
+                this.totalWomen = players.filter(p => p.gender === 2).length;
+
+                this.teams = [];
+                this.excessPlayers = [];
+            }
+
+            /**
+             * Agrupa regras "Juntos" sobrepostas em componentes conectados (DFS).
+             * Ex: (A+B) e (A+C) -> Grupo {A, B, C}
+             * @returns {Array<Array<string>>} Lista de grupos de nomes.
+             */
+            _groupTogetherRules() {
+                if (this.togetherRules.length === 0) return [];
+
+                const graph = {};
+                this.togetherRules.forEach(rule => {
+                    if (!graph[rule.a]) graph[rule.a] = new Set();
+                    if (!graph[rule.b]) graph[rule.b] = new Set();
+                    graph[rule.a].add(rule.b);
+                    graph[rule.b].add(rule.a);
+                });
+
+                const groups = [];
+                const visited = new Set();
+                for (const player of Object.keys(graph)) {
+                    if (visited.has(player)) continue;
+                    const currentGroup = [];
+                    const stack = [player];
+                    visited.add(player);
+                    while (stack.length > 0) {
+                        const current = stack.pop();
+                        currentGroup.push(current);
+                        for (const neighbor of graph[current]) {
+                            if (!visited.has(neighbor)) {
+                                visited.add(neighbor);
+                                stack.push(neighbor);
+                            }
+                        }
+                    }
+                    groups.push(currentGroup);
+                }
+                return groups;
+            }
+
+            /** Cria um bloco (grupo indivisível de jogadores). */
+            _makeUnit(members) {
+                return {
+                    members,
+                    names: members.map(p => p.name),
+                    size: members.length,
+                    men: members.filter(p => p.gender === 1).length,
+                    women: members.filter(p => p.gender === 2).length,
+                    stars: calculateTeamScore(members)
+                };
+            }
+
+            /** Monta os blocos e valida grupos impossíveis. */
+            _buildUnits() {
+                const { sizeTeam } = this.config;
+                const byName = {};
+                this.players.forEach(p => byName[p.name] = p);
+
+                const inGroup = new Set();
+                const units = [];
+
+                for (const group of this._groupTogetherRules()) {
+                    // Grupo com par "Separados" dentro dele = regras contraditórias
+                    for (const name of group) {
+                        const forbidden = this.apartMap[name];
+                        if (!forbidden) continue;
+                        const clash = group.find(other => forbidden.has(other));
+                        if (clash) {
+                            throw new Error(`Regras contraditórias: ${name} e ${clash} precisam ficar JUNTOS (direta ou indiretamente, pelo grupo [${group.join(", ")}]) e também SEPARADOS. Remova uma das regras.`);
+                        }
+                    }
+                    if (group.length > sizeTeam) {
+                        throw new Error(`O grupo de jogadores [${group.join(", ")}] formado por regras 'Juntos' tem ${group.length} pessoas, mas o Tamanho do Time é de apenas ${sizeTeam}. Aumente o tamanho do time ou remova regras de agrupamento.`);
+                    }
+                    group.forEach(n => inGroup.add(n));
+                    units.push(this._makeUnit(group.map(n => byName[n])));
+                }
+
+                this.players.forEach(p => {
+                    if (!inGroup.has(p.name)) units.push(this._makeUnit([p]));
+                });
+                return units;
+            }
+
+            /**
+             * Tamanho exato de cada time.
+             * - Times Completos: só forma times cheios (os demais vão para excedentes).
+             * - Equilíbrio de Tamanho: usa todos os times, com diferença máxima de 1 jogador.
+             */
+            _computeTargets() {
+                const { numTeams, sizeTeam, distributionType } = this.config;
+                const N = this.players.length;
+
+                if (distributionType === 'full_teams') {
+                    const T = Math.min(numTeams, Math.floor(N / sizeTeam));
+                    return Array(T).fill(sizeTeam);
+                }
+
+                const M = Math.min(N, numTeams * sizeTeam);
+                const base = Math.floor(M / numTeams);
+                const extra = M % numTeams;
+                return Array.from({ length: numTeams }, (_, i) => base + (i < extra ? 1 : 0))
+                            .filter(t => t > 0);
+            }
+
+            /** Valida os mínimos digitados pelo usuário (erros claros). */
+            _validateUserMins(targets) {
+                const { minMen, minWomen } = this.config;
+                const T = targets.length;
+                const smallest = Math.min(...targets);
+
+                if (minMen + minWomen > this.config.sizeTeam) {
+                    throw new Error(`Impossível gerar times! O mínimo de homens e mulheres (${minMen + minWomen}) é maior que o tamanho do time (${this.config.sizeTeam}).`);
+                }
+                if (minMen + minWomen > smallest) {
+                    throw new Error(`Impossível gerar times! Com ${this.players.length} jogadores, o menor time terá ${smallest} pessoas, menos que o mínimo de homens e mulheres (${minMen + minWomen}).`);
+                }
+                if (this.totalMen < minMen * T) {
+                    throw new Error(`Não há homens suficientes! São necessários pelo menos ${minMen * T} homens para ${T} time(s).`);
+                }
+                if (this.totalWomen < minWomen * T) {
+                    throw new Error(`Não há mulheres suficientes! São necessárias pelo menos ${minWomen * T} mulheres para ${T} time(s).`);
+                }
+            }
+
+            /**
+             * Mínimo automático: se o campo estiver 0 e houver gente suficiente,
+             * tenta garantir pelo menos 1 homem e 1 mulher por time.
+             * (Só é aplicado se for possível; senão o sorteio usa os mínimos digitados.)
+             */
+            _smartMins(targets) {
+                let { minMen, minWomen } = this.config;
+                const T = targets.length;
+                const smallest = Math.min(...targets);
+
+                if (minWomen === 0 && this.totalWomen >= T && minMen + 1 <= smallest) {
+                    minWomen = 1;
+                }
+                if (minMen === 0 && this.totalMen >= T && minMen + minWomen + 1 <= smallest) {
+                    minMen = 1;
+                }
+                return { minMen, minWomen };
+            }
+
+            /**
+             * v13: Decide quantos homens e quantas mulheres entram nos times
+             * (e, portanto, quantos de cada ficam de fora), mantendo a proporção
+             * do grupo tanto nos times quanto em quem fica de fora.
+             */
+            _genderTarget(targets, minMen, minWomen) {
+                const T = targets.length;
+                const S = targets.reduce((s, x) => s + x, 0);
+                const N = this.totalMen + this.totalWomen;
+                if (N === 0 || S >= N) return null; // sem excedentes, nada a escolher
+
+                const ideal = S * this.totalMen / N; // proporção do grupo todo
+                const lo = Math.max(minMen * T, S - this.totalWomen, 0);
+                const hi = Math.min(this.totalMen, S - minWomen * T);
+                if (lo > hi) return null;
+
+                // v13: segue a proporção do grupo inteiro, para que quem fica de fora
+                // também saia equilibrado. Os times variam no máximo 1 pessoa entre si.
+                // Ex.: 10H + 10M em 4 trios -> entram 6H + 6M (2 times 2H/1M e 2 times 1H/2M)
+                //      e ficam de fora 4H + 4M.
+                const frac = ideal - Math.floor(ideal);
+                let menIn = Math.abs(frac - 0.5) < 1e-9
+                    ? (Math.random() < 0.5 ? Math.floor(ideal) : Math.ceil(ideal)) // empate: sorteia
+                    : Math.round(ideal);
+                menIn = Math.min(hi, Math.max(lo, menIn));
+                return {
+                    menIn,
+                    benchMen: this.totalMen - menIn,
+                    benchWomen: this.totalWomen - (S - menIn)
+                };
+            }
+
+            /** v13: Quão desigual está a divisão de gênero entre os times (0 = perfeita). */
+            _genderUnevenness(teams) {
+                if (!teams.every(t => t.cap === teams[0].cap)) return 0;
+                const men = teams.map(t => t.men);
+                const totalIn = men.reduce((s, x) => s + x, 0);
+                const best = totalIn % teams.length === 0 ? 0 : 1;
+                return Math.max(...men) - Math.min(...men) - best;
+            }
+
+            /**
+             * Sorteia os excedentes: exatamente "E" jogadores, sem quebrar grupos
+             * e sem retirar homens/mulheres necessários para os mínimos.
+             */
+            _pickBench(units, E, minMen, minWomen, T, genderTarget, avoidApart) {
+                let surplusMen = this.totalMen - minMen * T;
+                let surplusWomen = this.totalWomen - minWomen * T;
+                // v13: com alvo de gênero, os excedentes têm exatamente X homens e Y mulheres
+                if (genderTarget) {
+                    surplusMen = Math.min(surplusMen, genderTarget.benchMen);
+                    surplusWomen = Math.min(surplusWomen, genderTarget.benchWomen);
+                }
+
+                const bench = [];
+                const rest = [];
+                let left = E, benchMen = 0, benchWomen = 0;
+
+                const benchNames = new Set();
+                // v13.2: dois jogadores com regra "Separados" não ficam juntos de fora
+                const clashesOnBench = u => avoidApart && u.names.some(n => {
+                    const forbidden = this.apartMap[n];
+                    if (!forbidden) return false;
+                    for (const other of forbidden) if (benchNames.has(other)) return true;
+                    return false;
+                });
+
+                for (const u of shuffleArray([...units])) {
+                    if (left > 0 && u.size <= left &&
+                        benchMen + u.men <= surplusMen &&
+                        benchWomen + u.women <= surplusWomen &&
+                        !clashesOnBench(u)) {
+                        bench.push(u);
+                        u.names.forEach(n => benchNames.add(n));
+                        left -= u.size;
+                        benchMen += u.men;
+                        benchWomen += u.women;
+                    } else {
+                        rest.push(u);
+                    }
+                }
+                return left === 0 ? { bench, rest } : null;
+            }
+
+            /**
+             * Distribui os blocos nos times com backtracking.
+             * @returns {Array<Object>|null} Times montados ou null se não achou solução.
+             */
+            _assign(units, targets, minMen, minWomen, mode) {
+                const teams = targets.map(cap => ({
+                    cap, load: 0, men: 0, women: 0, stars: 0, names: new Set(), units: []
+                }));
+
+                // Blocos maiores primeiro (mais difíceis de encaixar).
+                // No modo Habilidade, entre blocos do mesmo tamanho, os mais fortes primeiro.
+                const order = shuffleArray([...units]).sort((a, b) => {
+                    if (b.size !== a.size) return b.size - a.size;
+                    if (mode === 'balance') return b.stars - a.stars;
+                    return 0;
+                });
+
+                let remMen = order.reduce((s, u) => s + u.men, 0);
+                let remWomen = order.reduce((s, u) => s + u.women, 0);
+
+                const apartMap = this.apartMap;
+                const fitsApart = (team, unit) => {
+                    for (const name of unit.names) {
+                        const forbidden = apartMap[name];
+                        if (!forbidden) continue;
+                        for (const other of forbidden) {
+                            if (team.names.has(other)) return false;
+                        }
+                    }
+                    return true;
+                };
+
+                // Ainda dá para cumprir os mínimos com o que sobrou?
+                const stillFeasible = () => {
+                    let needMen = 0, needWomen = 0;
+                    for (const t of teams) {
+                        const dm = Math.max(0, minMen - t.men);
+                        const dw = Math.max(0, minWomen - t.women);
+                        if (dm + dw > t.cap - t.load) return false;
+                        needMen += dm;
+                        needWomen += dw;
+                    }
+                    return needMen <= remMen && needWomen <= remWomen;
+                };
+
+                const candidates = (unit) => {
+                    const rnd = new Map(teams.map(t => [t, Math.random()]));
+                    const genderCount = t => (unit.men > 0 ? t.men : 0) + (unit.women > 0 ? t.women : 0);
+                    return teams
+                        .filter(t => t.load + unit.size <= t.cap && fitsApart(t, unit))
+                        .sort((a, b) => {
+                            // 1º espalha os gêneros por igual
+                            const ga = genderCount(a), gb = genderCount(b);
+                            if (ga !== gb) return ga - gb;
+                            // 2º (Habilidade) time mais fraco primeiro
+                            if (mode === 'balance' && a.stars !== b.stars) return a.stars - b.stars;
+                            // 3º time mais vazio primeiro
+                            const fa = a.load / a.cap, fb = b.load / b.cap;
+                            if (fa !== fb) return fa - fb;
+                            return rnd.get(a) - rnd.get(b);
+                        });
+                };
+
+                const place = (t, u, sign) => {
+                    t.load += sign * u.size;
+                    t.men += sign * u.men;
+                    t.women += sign * u.women;
+                    t.stars += sign * u.stars;
+                    if (sign > 0) { u.names.forEach(n => t.names.add(n)); t.units.push(u); }
+                    else { u.names.forEach(n => t.names.delete(n)); t.units.pop(); }
+                    remMen -= sign * u.men;
+                    remWomen -= sign * u.women;
+                };
+
+                let nodes = 0;
+                const NODE_LIMIT = 20000;
+
+                const dfs = (i) => {
+                    if (i === order.length) return true;
+                    if (++nodes > NODE_LIMIT) return false;
+                    const unit = order[i];
+                    for (const t of candidates(unit)) {
+                        place(t, unit, +1);
+                        if (stillFeasible() && dfs(i + 1)) return true;
+                        place(t, unit, -1);
+                    }
+                    return false;
+                };
+
+                if (!stillFeasible() || !dfs(0)) return null;
+                return teams;
+            }
+
+            /** Nota de desequilíbrio (quanto menor, mais equilibrado). */
+            _imbalance(teams) {
+                const scores = teams.map(t => t.stars);
+                const avg = scores.reduce((s, x) => s + x, 0) / scores.length;
+                const variance = scores.reduce((s, x) => s + (x - avg) * (x - avg), 0) / scores.length;
+                return (Math.max(...scores) - Math.min(...scores)) * 1000 + variance;
+            }
+
+            /**
+             * Modo Habilidade: troca jogadores entre times enquanto isso diminuir a
+             * diferença de estrelas. v13.1: além de trocar 1 por 1, troca também DUPLAS
+             * (ex.: 1 homem + 1 mulher por 1 homem + 1 mulher) e grupos "Juntos" de mesma
+             * composição. A composição de gênero e as regras continuam sempre válidas.
+             */
+            _improveBalance(teams) {
+                const subsets = team => {
+                    const list = [];
+                    const n = team.units.length;
+                    for (let i = 0; i < n; i++) {
+                        list.push([i]);
+                        for (let j = i + 1; j < n; j++) list.push([i, j]);
+                    }
+                    return list.map(idx => {
+                        const us = idx.map(k => team.units[k]);
+                        return {
+                            idx,
+                            units: us,
+                            size: us.reduce((s, u) => s + u.size, 0),
+                            men: us.reduce((s, u) => s + u.men, 0),
+                            stars: us.reduce((s, u) => s + u.stars, 0),
+                            names: us.flatMap(u => u.names)
+                        };
+                    });
+                };
+
+                // Quem entra no time pode conviver com quem fica? (regras "Separados")
+                const canEnter = (team, incoming, leaving) => {
+                    for (const name of incoming.names) {
+                        const forbidden = this.apartMap[name];
+                        if (!forbidden) continue;
+                        for (const other of forbidden) {
+                            if (team.names.has(other) && !leaving.names.includes(other)) return false;
+                            if (incoming.names.includes(other)) return false;
+                        }
+                    }
+                    return true;
+                };
+
+                const apply = (team, out, inc) => {
+                    const drop = new Set(out.idx);
+                    team.units = team.units.filter((_, k) => !drop.has(k)).concat(inc.units);
+                    out.names.forEach(n => team.names.delete(n));
+                    inc.names.forEach(n => team.names.add(n));
+                    team.stars += inc.stars - out.stars;
+                };
+
+                let improved = true, guard = 0;
+                while (improved && guard++ < 300) {
+                    improved = false;
+                    const current = this._imbalance(teams);
+                    outer:
+                    for (let i = 0; i < teams.length; i++) {
+                        for (let j = i + 1; j < teams.length; j++) {
+                            const A = teams[i], B = teams[j];
+                            const subsA = subsets(A), subsB = subsets(B);
+                            for (const sa of subsA) {
+                                for (const sb of subsB) {
+                                    if (sa.size !== sb.size || sa.men !== sb.men || sa.stars === sb.stars) continue;
+                                    const diff = sb.stars - sa.stars;
+                                    A.stars += diff; B.stars -= diff;
+                                    const better = this._imbalance(teams) < current - 1e-9;
+                                    A.stars -= diff; B.stars += diff;
+                                    if (!better) continue;
+                                    if (!canEnter(A, sb, sa) || !canEnter(B, sa, sb)) continue;
+                                    apply(A, sa, sb);
+                                    apply(B, sb, sa);
+                                    improved = true;
+                                    break outer;
+                                }
+                            }
+                        }
+                    }
+                }
+                return teams;
+            }
+
+            /** Procura uma solução válida (ou a melhor, no modo Habilidade). */
+            _search(units, targets, minMen, minWomen) {
+                const mode = this.config.modeDistribution;
+                const E = this.players.length - targets.reduce((s, x) => s + x, 0);
+                const wanted = mode === 'balance' ? 40 : 1;
+                const deadline = Date.now() + 2000;
+
+                const genderTarget = this._genderTarget(targets, minMen, minWomen);
+                let best = null, bestKey = Infinity, found = 0;
+
+                // v13.2: tenta em etapas, da mais exigente para a mais flexível.
+                // Só passa para a próxima se a anterior não achar nenhuma solução.
+                const phases = [
+                    { target: genderTarget, apart: true,  tries: 200 }, // proporção certa + "Separados" não ficam juntos de fora
+                    { target: null,         apart: true,  tries: 100 }, // libera a proporção dos de fora
+                    { target: genderTarget, apart: false, tries: 50 },  // libera os "Separados" de fora
+                    { target: null,         apart: false, tries: 50 }
+                ];
+
+                for (const phase of phases) {
+                    for (let attempt = 0; attempt < phase.tries && Date.now() < deadline; attempt++) {
+                        const pick = this._pickBench(units, E, minMen, minWomen, targets.length, phase.target, phase.apart);
+                        if (!pick) continue;
+
+                        let teams = this._assign(pick.rest, targets, minMen, minWomen, mode);
+                        if (!teams) continue;
+                        if (mode === 'balance') teams = this._improveBalance(teams);
+
+                        // Prioridade 1: composição de gênero equilibrada entre os times
+                        // Prioridade 2 (modo Habilidade): estrelas equilibradas
+                        const uneven = this._genderUnevenness(teams);
+                        const key = uneven * 1e9 + (mode === 'balance' ? this._imbalance(teams) : 0);
+                        if (key < bestKey) {
+                            bestKey = key;
+                            best = { teams, bench: pick.bench };
+                        }
+                        if (uneven === 0) found++;
+                        if (found >= wanted || bestKey === 0) break;
+                    }
+                    if (best) break;
+                }
+                return best;
+            }
+
+            /**
+             * Método principal de execução.
+             * @returns {Object} { teams, excess }
+             */
+            run() {
+                const { numTeams, sizeTeam, minMen, minWomen } = this.config;
+                if (!(numTeams >= 1) || !(sizeTeam >= 1)) {
+                    throw new Error("A quantidade de times e o tamanho do time precisam ser maiores que zero.");
+                }
+                if (minMen < 0 || minWomen < 0) {
+                    throw new Error("Os mínimos de gênero não podem ser negativos.");
+                }
+
+                const units = this._buildUnits();
+                const targets = this._computeTargets();
+
+                // Não há jogadores suficientes nem para 1 time completo
+                if (targets.length === 0) {
+                    this.teams = [];
+                    this.excessPlayers = [...this.players];
+                    return { teams: this.teams, excess: this.excessPlayers };
+                }
+
+                this._validateUserMins(targets);
+
+                // Tenta primeiro com o mínimo automático; se não der, com os mínimos digitados
+                const smart = this._smartMins(targets);
+                const attempts = [smart];
+                if (smart.minMen !== minMen || smart.minWomen !== minWomen) {
+                    attempts.push({ minMen, minWomen });
+                }
+
+                for (const m of attempts) {
+                    const solution = this._search(units, targets, m.minMen, m.minWomen);
+                    if (solution) {
+                        this.teams = shuffleArray(solution.teams.map(t => t.units.flatMap(u => u.members)));
+                        this.excessPlayers = solution.bench.flatMap(u => u.members);
+                        return { teams: this.teams, excess: this.excessPlayers };
+                    }
+                }
+
+                const hasGroups = units.some(u => u.size > 1);
+                let hint = "Verifique se as regras 'Separados' não estão impedindo todos os times";
+                if (hasGroups) hint += ", se os grupos 'Juntos' cabem nos times junto com os mínimos de gênero";
+                if (this.config.distributionType === 'full_teams' && hasGroups) {
+                    hint += " e se dá para completar os times sem dividir um grupo 'Juntos' (tente o modo Equilíbrio de Tamanho)";
+                }
+                throw new Error(`Não foi possível montar times respeitando todas as regras e mínimos. ${hint}.`);
+            }
+        }
+        
+        // ----------------------------------------------------------------------
+        // # Funções de UI (interface)
+        // ----------------------------------------------------------------------
+
+        /** Protege nomes ao inserir no HTML. */
+        function escapeHtml(s) {
+            return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+        }
+
+        // --- Aviso rápido (toast) ---
+        let toastTimer = null;
+        function toast(message) {
+            const el = document.getElementById("toast");
+            el.textContent = message;
+            el.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+        }
+
+        // --- Caixas de diálogo no estilo da página (substituem alert/confirm) ---
+        function openModal(id) { document.getElementById(id).classList.add("open"); }
+        function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+        function showDialog({ title, text = "", okText = "OK", cancelText = "Cancelar", danger = false }) {
+            return new Promise(resolve => {
+                const ok = document.getElementById("dialogOk");
+                const cancel = document.getElementById("dialogCancel");
+                document.getElementById("dialogTitle").textContent = title;
+                document.getElementById("dialogText").textContent = text;
+                ok.textContent = okText;
+                ok.className = "btn " + (danger ? "btn-danger" : "btn-primary");
+                cancel.style.display = cancelText ? "" : "none";
+                cancel.textContent = cancelText || "";
+
+                const finish = value => {
+                    closeModal("dialogModal");
+                    ok.onclick = cancel.onclick = null;
+                    dialogResolver = null;
+                    resolve(value);
+                };
+                dialogResolver = finish;
+                ok.onclick = () => finish(true);
+                cancel.onclick = () => finish(false);
+                openModal("dialogModal");
+                setTimeout(() => ok.focus(), 50);
+            });
+        }
+        let dialogResolver = null;
+
+        // --- Armazenamento seguro: se o navegador bloquear, o app continua funcionando ---
+        const store = {
+            get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } },
+            set(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* sem salvamento */ } },
+            remove(key) { try { localStorage.removeItem(key); } catch (e) { } }
+        };
+        const readJSON = (key, fallback) => { try { return JSON.parse(store.get(key)) ?? fallback; } catch (e) { return fallback; } };
+
+        // --- Persistência ---
+        function savePlayers() { store.set("playersList", JSON.stringify(players)); }
+        function loadPlayers() {
+            const saved = [].concat(readJSON("playersList", []) || []).filter(p => p && p.name);
+            players = saved.map(p => ({ name: p.name, gender: p.gender, stars: p.stars || 0 }));
+        }
+        function saveRules() { store.set("rulesList", JSON.stringify(rules)); }
+        function loadRules() {
+            const savedRules = [].concat(readJSON("rulesList", []) || []).filter(r => r && typeof r === "object");
+            rules = savedRules.map((r, index) => ({ ...r, color: r.color || COLORS_RULES[index % COLORS_RULES.length] }));
+        }
+        function saveConfig() {
+            const cfg = {
+                numTeams: document.getElementById("numTeams").value,
+                sizeTeam: document.getElementById("sizeTeam").value,
+                minMen: document.getElementById("minMen").value,
+                minWomen: document.getElementById("minWomen").value,
+                mode: document.querySelector('input[name="modeDistribution"]:checked').value,
+                type: document.querySelector('input[name="distributionType"]:checked').value
+            };
+            store.set("configSorteio", JSON.stringify(cfg));
+        }
+        function loadConfig() {
+            const cfg = readJSON("configSorteio", null);
+            if (!cfg) return;
+            document.getElementById("numTeams").value = cfg.numTeams || "";
+            document.getElementById("sizeTeam").value = cfg.sizeTeam || "";
+            document.getElementById("minMen").value = cfg.minMen || "0";
+            document.getElementById("minWomen").value = cfg.minWomen || "0";
+            const mode = document.querySelector(`input[name="modeDistribution"][value="${cfg.mode}"]`);
+            const type = document.querySelector(`input[name="distributionType"][value="${cfg.type}"]`);
+            if (mode) mode.checked = true;
+            if (type) type.checked = true;
+        }
+
+        // --- Resumos nos cabeçalhos das seções ---
+        function updateSummaries() {
+            const men = players.filter(p => p.gender == 1).length;
+            const women = players.length - men;
+            document.getElementById("sumPlayers").textContent = players.length
+                ? `${players.length} · ${men} 👨 ${women} 👩` : "nenhum ainda";
+
+            const t = parseInt(document.getElementById("numTeams").value);
+            const s = parseInt(document.getElementById("sizeTeam").value);
+            const mode = document.querySelector('input[name="modeDistribution"]:checked').value;
+            document.getElementById("sumConfig").textContent = (t >= 1 && s >= 1)
+                ? `${t} × ${s} · ${mode === "balance" ? "Habilidade" : "Aleatório"}` : "a preencher";
+
+            const valid = rules.filter(r => r.a && r.b).length;
+            document.getElementById("sumRules").textContent = valid
+                ? `${valid} ${valid === 1 ? "regra" : "regras"}` : "nenhuma";
+
+            document.getElementById("sumHistory").textContent = history.length
+                ? `${history.length} ${history.length === 1 ? "sorteio" : "sorteios"}` : "vazio";
+        }
+
+        // --- Textos de ajuda dos modos ---
+        const HINTS = {
+            random: "As estrelas são ignoradas: o sorteio é livre, mas cada time sai com a mesma proporção de homens e mulheres sempre que possível.",
+            balance: "Usa as estrelas (⭐) para montar times de força parecida, mantendo também a proporção de homens e mulheres.",
+            full_teams: "Forma apenas times completos. Quem sobrar fica de fora.",
+            balanced: "Divide o total de jogadores pelo número de times. Ex.: 10 jogadores em 3 times → 4, 3 e 3."
+        };
+        function updateHints() {
+            document.getElementById("hintMode").textContent =
+                HINTS[document.querySelector('input[name="modeDistribution"]:checked').value];
+            document.getElementById("hintFormation").textContent =
+                HINTS[document.querySelector('input[name="distributionType"]:checked').value];
+        }
+
+        // --- Campo numérico com – / + ---
+        function stepValue(id, delta) {
+            const input = document.getElementById(id);
+            const min = parseInt(input.min) || 0;
+            const current = parseInt(input.value);
+            let next;
+            if (isNaN(current)) next = delta > 0 ? Math.max(min, 1) : min;
+            else next = Math.max(min, current + delta);
+            input.value = next;
+            input.dispatchEvent(new Event("input", { bubbles: true }));
+        }
+
+        // ----------------------------------------------------------------------
+        // Jogadores
+        // ----------------------------------------------------------------------
+
+        /** Alterna o rating (estrelas) de um jogador. */
+        function toggleStars(playerName, rating) {
+            const currentPlayer = players.find(p => p.name === playerName);
+            if (!currentPlayer) return;
+            currentPlayer.stars = (currentPlayer.stars === rating) ? 0 : rating;
+            savePlayers();
+            renderPlayers();
+        }
+
+        document.addEventListener("click", function (e) {
+            const target = e.target;
+            if (target.getAttribute && target.getAttribute("data-action") === "set-star") {
+                const playerName = target.getAttribute("data-player-name");
+                const rating = parseInt(target.getAttribute("data-rating"));
+                if (playerName && !isNaN(rating)) toggleStars(playerName, rating);
+            }
+        });
+
+        /** Renderiza a lista de jogadores. */
+        function renderPlayers() {
+            const list = document.getElementById("playerList");
+            players.sort((a, b) => a.name.localeCompare(b.name));
+            const men = players.filter(p => p.gender == 1).length;
+            const women = players.length - men;
+
+            if (players.length === 0) {
+                list.innerHTML = `<div class="empty"><strong>Nenhum jogador ainda</strong>Adicione o primeiro no campo acima.</div>`;
+            } else {
+                list.innerHTML = players.map((p, index) => {
+                    const name = escapeHtml(p.name);
+                    let stars = "";
+                    for (let i = 1; i <= 5; i++) {
+                        stars += `<span class="star ${i <= p.stars ? "filled" : ""}" data-action="set-star" data-player-name="${name}" data-rating="${i}" title="${i} ${i === 1 ? "estrela" : "estrelas"}">★</span>`;
+                    }
+                    return `
+                        <div class="player-row">
+                            <span class="player-gender">${p.gender == 1 ? "👨" : "👩"}</span>
+                            <span class="player-name">${name}</span>
+                            <div class="stars">${stars}</div>
+                            <div class="row-actions">
+                                <button class="icon-btn" onclick="openEditPlayerModal(${index})" aria-label="Editar ${name}" title="Editar"><i class="ic ic-edit"></i></button>
+                                <button class="icon-btn danger" onclick="deletePlayer(${index})" aria-label="Excluir ${name}" title="Excluir"><i class="ic ic-trash"></i></button>
+                            </div>
+                        </div>`;
+                }).join("");
+            }
+
+            document.getElementById("totalPlayers").innerHTML = players.length
+                ? `<span class="chip">${players.length} ${players.length === 1 ? "jogador" : "jogadores"}</span><span class="chip">👨 ${men}</span><span class="chip">👩 ${women}</span>`
+                : "";
+            document.getElementById("resetPlayersBtn").style.visibility = players.length ? "visible" : "hidden";
+            renderAllRules();
+            updateSummaries();
+        }
+
+        /** Adiciona um novo jogador. */
+        function addPlayer() {
+            const nameInput = document.getElementById("playerName");
+            const genderInput = document.querySelector('input[name="playerGender"]:checked');
+            const name = nameInput.value.trim();
+
+            const flag = () => {
+                nameInput.classList.remove("input-error");
+                void nameInput.offsetWidth;
+                nameInput.classList.add("input-error");
+                nameInput.focus();
+            };
+            if (!name) { flag(); return toast("Digite o nome do jogador"); }
+
+            const capitalizedName = capitalizeName(name);
+            if (players.some(p => p.name === capitalizedName)) {
+                flag();
+                return toast(`${capitalizedName} já está na lista`);
+            }
+
+            players.push({ name: capitalizedName, gender: parseInt(genderInput.value), stars: 0 });
+            nameInput.value = "";
+            nameInput.classList.remove("input-error");
+            savePlayers();
+            renderPlayers();
+            nameInput.focus();
+        }
+
+        /** Exclui um jogador (e as regras ligadas a ele). */
+        async function deletePlayer(index) {
+            const playerName = players[index].name;
+            const hasRules = rules.some(r => r.a === playerName || r.b === playerName);
+            const ok = await showDialog({
+                title: `Excluir ${playerName}?`,
+                text: hasRules
+                    ? "As regras ligadas a este jogador também serão apagadas."
+                    : "Esta ação não pode ser desfeita.",
+                okText: "Excluir",
+                danger: true
+            });
+            if (!ok) return;
+            players.splice(index, 1);
+            rules = rules.filter(r => r.a !== playerName && r.b !== playerName);
+            savePlayers();
+            saveRules();
+            renderPlayers();
+            toast(`${playerName} removido(a)`);
+        }
+
+        /** Abre a caixa de edição de jogador. */
+        function openEditPlayerModal(index) {
+            const p = players[index];
+            document.getElementById("editName").value = p.name;
+            document.getElementById(p.gender == 1 ? "editGenderMan" : "editGenderWoman").checked = true;
+            document.getElementById("saveEditButton").onclick = () => saveEditPlayer(index, p.name);
+            openModal("editPlayerModal");
+            setTimeout(() => document.getElementById("editName").focus(), 50);
+        }
+
+        /** Salva a edição do jogador. */
+        function saveEditPlayer(index, oldName) {
+            const p = players[index];
+            const nameInput = document.getElementById("editName");
+            const newName = capitalizeName(nameInput.value.trim());
+            const newGender = parseInt(document.querySelector('input[name="editGender"]:checked').value);
+
+            if (!newName) {
+                nameInput.classList.remove("input-error"); void nameInput.offsetWidth; nameInput.classList.add("input-error");
+                return toast("O nome não pode ficar vazio");
+            }
+            if (newName !== oldName && players.some(pl => pl.name === newName)) {
+                nameInput.classList.remove("input-error"); void nameInput.offsetWidth; nameInput.classList.add("input-error");
+                return toast("Já existe um jogador com este nome");
+            }
+
+            if (newName !== oldName) {
+                p.name = newName;
+                rules.forEach(r => {
+                    if (r.a === oldName) r.a = newName;
+                    if (r.b === oldName) r.b = newName;
+                });
+            }
+            p.gender = newGender;
+            nameInput.classList.remove("input-error");
+            closeModal("editPlayerModal");
+            savePlayers();
+            saveRules();
+            renderPlayers();
+            toast("Jogador atualizado");
+        }
+
+        async function resetPlayers() {
+            const ok = await showDialog({
+                title: "Remover todos os jogadores?",
+                text: "As regras ligadas a eles também serão apagadas. Esta ação não pode ser desfeita.",
+                okText: "Remover todos",
+                danger: true
+            });
+            if (!ok) return;
+            players = [];
+            rules = [];
+            savePlayers();
+            saveRules();
+            renderPlayers();
+            toast("Jogadores removidos");
+        }
+
+        // ----------------------------------------------------------------------
+        // Regras
+        // ----------------------------------------------------------------------
+
+        function addRule() {
+            if (players.length < 2) return toast("Cadastre pelo menos 2 jogadores para criar regras");
+            const newId = rules.length > 0 ? Math.max(...rules.map(r => r.id)) + 1 : 0;
+            rules.push({ id: newId, a: "", b: "", type: "together", color: COLORS_RULES[newId % COLORS_RULES.length] });
+            saveRules();
+            renderAllRules();
+            updateSummaries();
+            const row = document.getElementById(`rule-row-${newId}`);
+            if (row) row.querySelector("select").focus();
+        }
+
+        function deleteRule(id) {
+            const ruleIndex = rules.findIndex(r => r.id === id);
+            if (ruleIndex > -1) {
+                rules.splice(ruleIndex, 1);
+                saveRules();
+                renderAllRules();
+                updateSummaries();
+            }
+        }
+
+        async function resetRules() {
+            const ok = await showDialog({
+                title: "Remover todas as regras?",
+                text: "Esta ação não pode ser desfeita.",
+                okText: "Remover todas",
+                danger: true
+            });
+            if (!ok) return;
+            rules = [];
+            saveRules();
+            renderAllRules();
+            updateSummaries();
+            toast("Regras removidas");
+        }
+
+        function toggleRuleType(id) {
+            const rule = rules.find(r => r.id === id);
+            if (!rule) return;
+            rule.type = rule.type === "together" ? "apart" : "together";
+            saveRules();
+            renderAllRules();
+        }
+
+        function setRulePlayer(id, side, value) {
+            const rule = rules.find(r => r.id === id);
+            if (!rule) return;
+            rule[side] = value;
+            saveRules();
+            renderAllRules();
+            updateSummaries();
+        }
+
+        function ruleOptions(currentValue, otherValue) {
+            let html = `<option value="">Escolha…</option>`;
+            players.forEach(p => {
+                const name = escapeHtml(p.name);
+                const selected = p.name === currentValue ? "selected" : "";
+                const disabled = p.name === otherValue ? "disabled" : "";
+                html += `<option value="${name}" ${selected} ${disabled}>${p.gender == 1 ? "👨" : "👩"} ${name}</option>`;
+            });
+            return html;
+        }
+
+        function renderAllRules() {
+            const list = document.getElementById("rulesList");
+            list.innerHTML = "";
+
+            if (rules.length === 0) {
+                list.innerHTML = `<div class="empty" style="margin: 0 0 12px;"><strong>Nenhuma regra</strong>Use regras para manter duplas juntas ou separadas.</div>`;
+            }
+
+            rules.forEach((rule, index) => {
+                const id = rule.id;
+                const row = document.createElement("div");
+                row.className = "rule-row" + (!rule.a || !rule.b ? " incomplete" : "");
+                row.id = `rule-row-${id}`;
+                row.innerHTML = `
+                    <span class="rule-num ${rule.type}" aria-label="Regra ${index + 1}">${index + 1}</span>
+                    <select class="input" aria-label="Primeiro jogador" onchange="setRulePlayer(${id}, 'a', this.value)">${ruleOptions(rule.a, rule.b)}</select>
+                    <button class="rule-type ${rule.type}" onclick="toggleRuleType(${id})"
+                        title="${RULE_DISPLAY_TEXT[rule.type]} (toque para trocar)" aria-label="${RULE_DISPLAY_TEXT[rule.type]}">${RULE_ICON[rule.type]}</button>
+                    <select class="input" aria-label="Segundo jogador" onchange="setRulePlayer(${id}, 'b', this.value)">${ruleOptions(rule.b, rule.a)}</select>
+                    <button class="icon-btn danger" onclick="deleteRule(${id})" aria-label="Excluir regra" title="Excluir regra"><i class="ic ic-x"></i></button>
+                `;
+                list.appendChild(row);
+            });
+
+            document.getElementById("rulesFooter").style.display = rules.length ? "" : "none";
+        }
+
+        // ----------------------------------------------------------------------
+        // Validação e geração
+        // ----------------------------------------------------------------------
+
+        /**
+         * Destaca os campos obrigatórios (Nº de times e Jogadores por time) vazios ou inválidos.
+         * @returns {boolean} true se estiver tudo preenchido.
+         */
+        function validateRequiredFields() {
+            const fields = ["numTeams", "sizeTeam"].map(id => document.getElementById(id));
+            const invalid = fields.filter(input => !(parseInt(input.value) >= 1));
+            const msg = document.getElementById("capacityError");
+
+            fields.forEach(input => {
+                const isInvalid = invalid.includes(input);
+                const box = input.closest(".stepper");
+                const label = document.querySelector(`label[for="${input.id}"]`);
+                box.classList.remove("input-error");
+                if (label) label.classList.toggle("label-error", isInvalid);
+                if (isInvalid) {
+                    void box.offsetWidth; // reinicia a animação a cada clique
+                    box.classList.add("input-error");
+                }
+            });
+
+            if (invalid.length === 0) {
+                msg.classList.remove("visible");
+                return true;
+            }
+
+            const nome = i => i.id === "numTeams" ? "Nº de times" : "Jogadores por time";
+            const vazios = invalid.filter(i => i.value.trim() === "").map(nome);
+            const zerados = invalid.filter(i => i.value.trim() !== "").map(nome);
+            const partes = [];
+            if (vazios.length) partes.push(`Preencha ${vazios.join(" e ")}`);
+            if (zerados.length) partes.push(`${zerados.join(" e ")} precisa${zerados.length > 1 ? "m" : ""} ser maior que zero`);
+            msg.textContent = `⚠️ ${partes.join(". ")}.`;
+            msg.classList.add("visible");
+
+            document.getElementById("configSection").open = true;
+            invalid[0].scrollIntoView({ behavior: "smooth", block: "center" });
+            invalid[0].focus({ preventScroll: true });
+            return false;
+        }
+
+        /** Captura a configuração e inicia o sorteio. */
+        async function generateTeams() {
+            const config = {
+                numTeams: parseInt(document.getElementById("numTeams").value),
+                sizeTeam: parseInt(document.getElementById("sizeTeam").value),
+                minMen: parseInt(document.getElementById("minMen").value) || 0,
+                minWomen: parseInt(document.getElementById("minWomen").value) || 0,
+                modeDistribution: document.querySelector('input[name="modeDistribution"]:checked').value,
+                distributionType: document.querySelector('input[name="distributionType"]:checked').value
+            };
+
+            if (!validateRequiredFields()) return;
+            if (players.length === 0) {
+                const section = document.getElementById("playerSection");
+                section.open = true;
+                section.scrollIntoView({ behavior: "smooth", block: "start" });
+                document.getElementById("playerName").focus({ preventScroll: true });
+                return toast("Cadastre jogadores primeiro");
+            }
+
+            saveConfig();
+            try {
+                const balancer = new TeamBalancer([...players], config, [...rules]);
+                const result = balancer.run();
+                renderTeams(result.teams, result.excess, config);
+                addToHistory(result.teams, result.excess);
+            } catch (error) {
+                await showDialog({
+                    title: "Não foi possível gerar os times",
+                    text: error.message.replace(/\s+/g, " ").trim(),
+                    okText: "Entendi",
+                    cancelText: null
+                });
+            }
+        }
+
+        /** Etiquetas de regra de um jogador. */
+        function ruleTags(p, teamNames) {
+            let html = "";
+            rules.forEach(rule => {
+                if (!rule.a || !rule.b) return;
+                if (rule.a !== p.name && rule.b !== p.name) return;
+                const other = rule.a === p.name ? rule.b : rule.a;
+                let show = false;
+                if (!teamNames) show = true; // excedentes: mostra todas
+                else if (rule.type === "together") show = teamNames.includes(rule.a) && teamNames.includes(rule.b);
+                else show = true;
+                if (show) {
+                    const num = rules.indexOf(rule) + 1;
+                    html += `<span class="tag ${rule.type}" title="Regra ${num}: ${RULE_DISPLAY_TEXT[rule.type]} com ${escapeHtml(other)}">${RULE_ICON[rule.type]}${num}</span>`;
+                }
+            });
+            return html;
+        }
+
+        function playerLine(p, teamNames, showStars) {
+            // quem não tem estrela mostra "★0" esmaecido, para a coluna ficar alinhada
+            const stars = showStars
+                ? `<span class="p-stars${p.stars ? "" : " zero"}" title="${p.stars || 0} ${p.stars === 1 ? "estrela" : "estrelas"}">★${p.stars || 0}</span>`
+                : "";
+            return `<li><span>${p.gender == 1 ? "👨" : "👩"}</span><span class="p-name">${escapeHtml(p.name)}</span>${ruleTags(p, teamNames)}${stars}</li>`;
+        }
+
+        /** Mostra os times sorteados. */
+        function renderTeams(teams, excessPlayers, config) {
+            const sizeTeam = config.sizeTeam;
+            lastResult = { teams, excess: excessPlayers, sizeTeam };
+
+            const section = document.getElementById("resultSection");
+            const result = document.getElementById("result");
+            const anyStars = players.some(p => p.stars > 0);
+            const showStars = anyStars;
+            const nonEmpty = teams.filter(t => t.length > 0);
+
+            let html = "";
+            if (nonEmpty.length === 0 && excessPlayers.length > 0) {
+                html += `<div class="notice">Não há jogadores suficientes para formar um time completo. Todos ficaram de fora — tente o modo <b>Tamanho equilibrado</b> ou diminua o tamanho do time.</div>`;
+            }
+
+            html += `<div class="teams-grid">`;
+            nonEmpty.forEach((t, i) => {
+                t.sort((a, b) => a.name.localeCompare(b.name));
+                const names = t.map(p => p.name);
+                const men = t.filter(p => p.gender == 1).length;
+                const women = t.length - men;
+                const score = calculateTeamScore(t);
+                html += `
+                    <div class="team" style="--team-color: ${TEAM_COLORS[i % TEAM_COLORS.length]}; animation-delay: ${i * 70}ms;">
+                        <div class="team-head">
+                            <span class="team-name">Time ${i + 1}</span>
+                            <span class="team-size">${t.length}/${sizeTeam}</span>
+                            <div class="team-badges">
+                                ${showStars ? `<span class="badge score">⭐ ${score}</span>` : ""}
+                                <span class="badge">${men} 👨 · ${women} 👩</span>
+                            </div>
+                        </div>
+                        <ul class="team-list">${t.map(p => playerLine(p, names, showStars)).join("")}</ul>
+                    </div>`;
+            });
+
+            if (excessPlayers && excessPlayers.length > 0) {
+                const sorted = [...excessPlayers].sort((a, b) => a.name.localeCompare(b.name));
+                html += `
+                    <div class="team bench" style="animation-delay: ${nonEmpty.length * 70}ms;">
+                        <div class="team-head">
+                            <span class="team-name">De fora</span>
+                            <span class="team-size">${excessPlayers.length} ${excessPlayers.length === 1 ? "jogador" : "jogadores"}</span>
+                        </div>
+                        <ul class="team-list">${sorted.map(p => playerLine(p, null, showStars)).join("")}</ul>
+                    </div>`;
+            }
+            html += `</div>`;
+            result.innerHTML = html;
+
+            const placed = nonEmpty.reduce((s, t) => s + t.length, 0);
+            const everyone = nonEmpty.flat().concat(excessPlayers);
+            const totalMen = everyone.filter(p => p.gender == 1).length;
+            const totalWomen = everyone.length - totalMen;
+            const metaParts = [
+                `${nonEmpty.length} ${nonEmpty.length === 1 ? "time" : "times"}`,
+                `${placed} jogando`
+            ];
+            if (excessPlayers.length) metaParts.push(`${excessPlayers.length} de fora`);
+            metaParts.push(`${totalMen} 👨 ${totalWomen} 👩`);
+            lastResult.summary = metaParts.join(" · ");
+            document.getElementById("resultMeta").innerHTML =
+                metaParts.map(s => `<span>${s}</span>`).join(" · ");
+
+            section.hidden = false;
+            requestAnimationFrame(() => section.scrollIntoView({ behavior: "smooth", block: "start" }));
+        }
+
+        /** Texto do resultado (usado no Copiar e no Compartilhar). */
+        function buildResultText() {
+            if (!lastResult) return "";
+            // Resumo em negrito (formato do WhatsApp: *texto*) + 2 linhas em branco
+            let text = lastResult.summary ? `*${lastResult.summary}*\n\n\n` : "";
+            lastResult.teams.filter(t => t.length > 0).forEach((t, i) => {
+                text += `Time ${i + 1} (${t.length}/${lastResult.sizeTeam}): ${t.map(p => p.name).join(", ")}\n\n`;
+            });
+            if (lastResult.excess.length > 0) {
+                const label = lastResult.excess.length > 1 ? "Jogadores excedentes" : "Jogador excedente";
+                const names = [...lastResult.excess].sort((a, b) => a.name.localeCompare(b.name)).map(p => p.name);
+                text += `${label} (${lastResult.excess.length}): ${names.join(", ")}\n\n`;
+            }
+            return text.trim();
+        }
+
+        /** Copia o resultado para a área de transferência. */
+        function copyTeams() {
+            const finalText = buildResultText();
+            if (!finalText) return toast("Gere os times antes de copiar");
+
+            const copyBtn = document.querySelector(".btn-copy");
+            const showCopied = () => {
+                if (copyBtn.dataset.copying) return;
+                copyBtn.dataset.copying = "1";
+                const originalHTML = copyBtn.innerHTML;
+                copyBtn.innerHTML = '<i class="ic ic-check"></i> <span>Copiado!</span>';
+                copyBtn.classList.add("is-success");
+                toast("Times copiados — é só colar");
+                setTimeout(() => {
+                    copyBtn.innerHTML = originalHTML;
+                    copyBtn.classList.remove("is-success");
+                    delete copyBtn.dataset.copying;
+                }, 2000);
+            };
+
+            // Plano B: método antigo, que funciona em arquivo aberto direto do celular
+            const fallbackCopy = () => {
+                const area = document.createElement("textarea");
+                area.value = finalText;
+                area.setAttribute("readonly", "");
+                area.style.position = "fixed";
+                area.style.top = "0";
+                area.style.left = "0";
+                area.style.opacity = "0";
+                area.style.fontSize = "16px";
+                document.body.appendChild(area);
+                area.focus();
+                area.select();
+                area.setSelectionRange(0, finalText.length);
+                let ok = false;
+                try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+                document.body.removeChild(area);
+                if (ok) showCopied();
+                else window.prompt("Não foi possível copiar automaticamente. Toque e segure no texto abaixo para copiar:", finalText);
+            };
+
+            // Plano A: API moderna; se falhar, usa o plano B
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(finalText).then(showCopied).catch(fallbackCopy);
+            } else {
+                fallbackCopy();
+            }
+        }
+
+        /** Compartilha o resultado (WhatsApp e outros apps). */
+        /** Compartilha o resultado pela lista de compartilhamento do celular (WhatsApp e outros apps). */
+        function shareTeams() {
+            const text = buildResultText();
+            if (!text) return toast("Gere os times antes de compartilhar");
+            if (navigator.share) {
+                navigator.share({ text }).catch(() => {});   // só o texto, sem endereço da página
+            } else {
+                window.open("https://wa.me/?text=" + encodeURIComponent(text), "_blank");
+            }
+        }
+
+        // ----------------------------------------------------------------------
+        // Histórico
+        // ----------------------------------------------------------------------
+
+        function addToHistory(teams, excessPlayers) {
+            const copyTeams = teams.filter(t => t.length > 0).map(t => t.map(p => p.name));
+            const copyExcess = excessPlayers.map(p => p.name);
+            const now = new Date();
+            const timestamp = now.toLocaleDateString("pt-BR") + " às " + now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+            history.unshift({ teams: copyTeams, excess: copyExcess, timestamp });
+            if (history.length > 5) history.pop();
+            renderHistory();
+        }
+
+        function renderHistory() {
+            const histDiv = document.getElementById("history");
+            if (history.length === 0) {
+                histDiv.innerHTML = `<div class="empty" style="margin-top: 0;">Os últimos 5 sorteios aparecem aqui.</div>`;
+            } else {
+                histDiv.innerHTML = history.map(data => {
+                    let lines = data.teams.map((team, j) =>
+                        `<div><b>Time ${j + 1}:</b> ${[...team].sort().map(escapeHtml).join(", ")}</div>`).join("");
+                    if (data.excess.length > 0) {
+                        lines += `<div><b>De fora:</b> ${[...data.excess].sort().map(escapeHtml).join(", ")}</div>`;
+                    }
+                    return `<div class="history-item"><div class="history-time">${data.timestamp}</div>${lines}</div>`;
+                }).join("");
+            }
+            document.getElementById("historyFooter").style.display = history.length ? "" : "none";
+            updateSummaries();
+        }
+
+        async function resetHistory() {
+            const ok = await showDialog({ title: "Limpar o histórico?", text: "Os sorteios anteriores serão apagados.", okText: "Limpar", danger: true });
+            if (!ok) return;
+            history = [];
+            renderHistory();
+        }
+
+        // ----------------------------------------------------------------------
+        // Limpar tudo
+        // ----------------------------------------------------------------------
+
+        async function resetAll() {
+            const ok = await showDialog({
+                title: "Limpar tudo?",
+                text: "Jogadores, regras, configuração e histórico serão apagados. Esta ação não pode ser desfeita.",
+                okText: "Limpar tudo",
+                danger: true
+            });
+            if (!ok) return;
+
+            players = [];
+            rules = [];
+            history = [];
+            lastResult = null;
+            ["playersList", "rulesList", "configSorteio"].forEach(k => store.remove(k));
+
+            document.getElementById("numTeams").value = "";
+            document.getElementById("sizeTeam").value = "";
+            document.getElementById("minMen").value = "0";
+            document.getElementById("minWomen").value = "0";
+            document.querySelector('input[name="modeDistribution"][value="random"]').checked = true;
+            document.querySelector('input[name="distributionType"][value="full_teams"]').checked = true;
+            document.querySelectorAll(".input-error").forEach(e => e.classList.remove("input-error"));
+            document.querySelectorAll(".label-error").forEach(e => e.classList.remove("label-error"));
+            document.getElementById("capacityError").classList.remove("visible");
+            document.getElementById("result").innerHTML = "";
+            document.getElementById("resultSection").hidden = true;
+
+            renderPlayers();
+            renderHistory();
+            updateHints();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            toast("Tudo limpo");
+        }
+
+        // ----------------------------------------------------------------------
+        // Inicialização
+        // ----------------------------------------------------------------------
+
+        window.onload = () => {
+            loadPlayers();
+            loadRules();
+            loadConfig();
+            renderPlayers();
+            renderHistory();
+            updateHints();
+
+            // v15: sombra na linha de cadastro quando ela fica fixa no topo
+            const addRow = document.querySelector(".add-row");
+            const playerHead = document.querySelector("#playerSection > summary");
+            const setHeadHeight = () => document.documentElement.style.setProperty("--player-head-h", playerHead.offsetHeight + "px");
+            setHeadHeight();
+            window.addEventListener("resize", setHeadHeight);
+            const markStuck = () => {
+                const section = document.getElementById("playerSection");
+                const top = addRow.getBoundingClientRect().top;
+                addRow.classList.toggle("stuck", section.open && top <= playerHead.offsetHeight + 0.5 && window.scrollY > 0);
+            };
+            window.addEventListener("scroll", markStuck, { passive: true });
+
+            // Enter adiciona jogador
+            document.getElementById("playerName").addEventListener("keydown", e => {
+                if (e.key === "Enter") { e.preventDefault(); addPlayer(); }
+            });
+            document.getElementById("editName").addEventListener("keydown", e => {
+                if (e.key === "Enter") { e.preventDefault(); document.getElementById("saveEditButton").click(); }
+            });
+
+            // Configuração: salva, atualiza resumo e tira o destaque de erro
+            ["numTeams", "sizeTeam", "minMen", "minWomen"].forEach(id => {
+                document.getElementById(id).addEventListener("input", function () {
+                    if ((id === "numTeams" || id === "sizeTeam") && parseInt(this.value) >= 1) {
+                        this.closest(".stepper").classList.remove("input-error");
+                        const label = document.querySelector(`label[for="${id}"]`);
+                        if (label) label.classList.remove("label-error");
+                        if (!document.querySelector("#configSection .stepper.input-error")) {
+                            document.getElementById("capacityError").classList.remove("visible");
+                        }
+                    }
+                    saveConfig();
+                    updateSummaries();
+                });
+            });
+            document.querySelectorAll('input[name="modeDistribution"], input[name="distributionType"]').forEach(r => {
+                r.addEventListener("change", () => { updateHints(); saveConfig(); updateSummaries(); });
+            });
+
+            // Fechar caixas clicando fora ou com Esc
+            document.querySelectorAll(".modal").forEach(modal => {
+                modal.addEventListener("click", e => {
+                    if (e.target !== modal) return;
+                    if (modal.id === "dialogModal" && dialogResolver) dialogResolver(false);
+                    else closeModal(modal.id);
+                });
+            });
+            document.addEventListener("keydown", e => {
+                if (e.key !== "Escape") return;
+                if (dialogResolver) dialogResolver(false);
+                closeModal("editPlayerModal");
+            });
+        };
+    </script>
+    <script>
+        // Time Certo v1.0 — funciona offline depois da primeira abertura (precisa estar num endereço https)
+        if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+            window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+        }
+    </script>
+</body>
+</html>
