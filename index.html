@@ -468,6 +468,46 @@
             color: var(--muted);
         }
 
+        /* --- CHAVE LIGA/DESLIGA --- */
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--surface-2);
+            cursor: pointer;
+        }
+        .toggle-text { flex: 1; min-width: 0; }
+        .toggle-title { display: block; font-size: 0.92rem; font-weight: 600; }
+        .toggle-row .hint { display: block; margin: 4px 0 0; }
+        .switch-input { position: absolute; opacity: 0; pointer-events: none; }
+        .switch {
+            position: relative;
+            flex-shrink: 0;
+            width: 46px;
+            height: 28px;
+            border-radius: 999px;
+            background: var(--star-empty);
+            transition: background-color 0.2s;
+        }
+        .switch::after {
+            content: "";
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: #FFFFFF;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+            transition: transform 0.2s cubic-bezier(0.3, 0.7, 0.3, 1);
+        }
+        .switch-input:checked + .switch { background: var(--accent); }
+        .switch-input:checked + .switch::after { transform: translateX(18px); }
+        .switch-input:focus-visible + .switch { outline: 2px solid var(--accent); outline-offset: 2px; }
+
         /* --- JOGADORES --- */
         .add-row {
             display: grid;
@@ -1326,7 +1366,7 @@ if (reduce) enterApp(); else play("random");
                 <h1 class="app-title">Time Certo</h1>
                 <p class="app-subtitle">Sorteio justo e equilibrado, do seu jeito.</p>
             </div>
-            <span class="signature">by DMC · v1.0</span>
+            <span class="signature">by DMC · v1.1</span>
         </header>
 
         <!-- 1. JOGADORES -->
@@ -1430,6 +1470,16 @@ if (reduce) enterApp(); else play("random");
                     <label for="typeBalanced">Tamanho equilibrado</label>
                 </div>
                 <p class="hint" id="hintFormation"></p>
+
+                <div class="group-title">Quem fica de fora</div>
+                <label class="toggle-row" for="fairBench">
+                    <span class="toggle-text">
+                        <span class="toggle-title">Chance igual de ficar de fora</span>
+                        <span class="hint" id="hintFair"></span>
+                    </span>
+                    <input type="checkbox" id="fairBench" class="switch-input">
+                    <span class="switch" aria-hidden="true"></span>
+                </label>
             </div>
         </details>
 
@@ -1809,15 +1859,15 @@ if (reduce) enterApp(); else play("random");
              * tenta garantir pelo menos 1 homem e 1 mulher por time.
              * (Só é aplicado se for possível; senão o sorteio usa os mínimos digitados.)
              */
-            _smartMins(targets) {
+            _smartMins(targets, menAvail = this.totalMen, womenAvail = this.totalWomen) {
                 let { minMen, minWomen } = this.config;
                 const T = targets.length;
                 const smallest = Math.min(...targets);
 
-                if (minWomen === 0 && this.totalWomen >= T && minMen + 1 <= smallest) {
+                if (minWomen === 0 && womenAvail >= T && minMen + 1 <= smallest) {
                     minWomen = 1;
                 }
-                if (minMen === 0 && this.totalMen >= T && minMen + minWomen + 1 <= smallest) {
+                if (minMen === 0 && menAvail >= T && minMen + minWomen + 1 <= smallest) {
                     minMen = 1;
                 }
                 return { minMen, minWomen };
@@ -1847,6 +1897,8 @@ if (reduce) enterApp(); else play("random");
                 let menIn = Math.abs(frac - 0.5) < 1e-9
                     ? (Math.random() < 0.5 ? Math.floor(ideal) : Math.ceil(ideal)) // empate: sorteia
                     : Math.round(ideal);
+                // Opção "Chance igual de ficar de fora": usa o número já sorteado em run()
+                if (this.forcedMenIn != null) menIn = this.forcedMenIn;
                 menIn = Math.min(hi, Math.max(lo, menIn));
                 return {
                     menIn,
@@ -2155,8 +2207,27 @@ if (reduce) enterApp(); else play("random");
 
                 this._validateUserMins(targets);
 
+                // Opção "Chance igual de ficar de fora" (arredondamento sorteado):
+                // se a proporção pede 2,4 homens jogando, entram 2 em 60% dos sorteios e 3 em 40%.
+                // Assim, na média, cada pessoa tem a mesma chance de ficar de fora.
+                this.forcedMenIn = null;
+                let menAvail = this.totalMen, womenAvail = this.totalWomen;
+                const S = targets.reduce((s, x) => s + x, 0);
+                const N = this.totalMen + this.totalWomen;
+                if (this.config.fairBench && N > S) {
+                    const T = targets.length;
+                    const ideal = S * this.totalMen / N;
+                    const lo = Math.max(minMen * T, S - this.totalWomen, 0);
+                    const hi = Math.min(this.totalMen, S - minWomen * T);
+                    let menIn = Math.floor(ideal) + (Math.random() < ideal - Math.floor(ideal) ? 1 : 0);
+                    menIn = Math.min(hi, Math.max(lo, menIn));
+                    this.forcedMenIn = menIn;
+                    menAvail = menIn;            // mínimo automático olha só quem vai jogar
+                    womenAvail = S - menIn;
+                }
+
                 // Tenta primeiro com o mínimo automático; se não der, com os mínimos digitados
-                const smart = this._smartMins(targets);
+                const smart = this._smartMins(targets, menAvail, womenAvail);
                 const attempts = [smart];
                 if (smart.minMen !== minMen || smart.minWomen !== minWomen) {
                     attempts.push({ minMen, minWomen });
@@ -2256,7 +2327,8 @@ if (reduce) enterApp(); else play("random");
                 minMen: document.getElementById("minMen").value,
                 minWomen: document.getElementById("minWomen").value,
                 mode: document.querySelector('input[name="modeDistribution"]:checked').value,
-                type: document.querySelector('input[name="distributionType"]:checked').value
+                type: document.querySelector('input[name="distributionType"]:checked').value,
+                fair: document.getElementById("fairBench").checked
             };
             store.set("configSorteio", JSON.stringify(cfg));
         }
@@ -2269,6 +2341,7 @@ if (reduce) enterApp(); else play("random");
             document.getElementById("minWomen").value = cfg.minWomen || "0";
             const mode = document.querySelector(`input[name="modeDistribution"][value="${cfg.mode}"]`);
             const type = document.querySelector(`input[name="distributionType"][value="${cfg.type}"]`);
+            document.getElementById("fairBench").checked = !!cfg.fair;
             if (mode) mode.checked = true;
             if (type) type.checked = true;
         }
@@ -2284,7 +2357,7 @@ if (reduce) enterApp(); else play("random");
             const s = parseInt(document.getElementById("sizeTeam").value);
             const mode = document.querySelector('input[name="modeDistribution"]:checked').value;
             document.getElementById("sumConfig").textContent = (t >= 1 && s >= 1)
-                ? `${t} × ${s} · ${mode === "balance" ? "Habilidade" : "Aleatório"}` : "a preencher";
+                ? `${t} × ${s} · ${mode === "balance" ? "Habilidade" : "Aleatório"}${document.getElementById("fairBench").checked ? " · chance igual" : ""}` : "a preencher";
 
             const valid = rules.filter(r => r.a && r.b).length;
             document.getElementById("sumRules").textContent = valid
@@ -2299,13 +2372,17 @@ if (reduce) enterApp(); else play("random");
             random: "As estrelas são ignoradas: o sorteio é livre, mas cada time sai com a mesma proporção de homens e mulheres sempre que possível.",
             balance: "Usa as estrelas (⭐) para montar times de força parecida, mantendo também a proporção de homens e mulheres.",
             full_teams: "Forma apenas times completos. Quem sobrar fica de fora.",
-            balanced: "Divide o total de jogadores pelo número de times. Ex.: 10 jogadores em 3 times → 4, 3 e 3."
+            balanced: "Divide o total de jogadores pelo número de times. Ex.: 10 jogadores em 3 times → 4, 3 e 3.",
+            fairOff: "Desligado: os times saem sempre com a mesma mistura de homens e mulheres, mas quem é minoria no grupo fica de fora menos vezes.",
+            fairOn: "Ligado: todos têm a mesma chance de ficar de fora. Em troca, às vezes um time sai com menos mistura de homens e mulheres."
         };
         function updateHints() {
             document.getElementById("hintMode").textContent =
                 HINTS[document.querySelector('input[name="modeDistribution"]:checked').value];
             document.getElementById("hintFormation").textContent =
                 HINTS[document.querySelector('input[name="distributionType"]:checked').value];
+            document.getElementById("hintFair").textContent =
+                document.getElementById("fairBench").checked ? HINTS.fairOn : HINTS.fairOff;
         }
 
         // --- Campo numérico com – / + ---
@@ -2634,7 +2711,8 @@ if (reduce) enterApp(); else play("random");
                 minMen: parseInt(document.getElementById("minMen").value) || 0,
                 minWomen: parseInt(document.getElementById("minWomen").value) || 0,
                 modeDistribution: document.querySelector('input[name="modeDistribution"]:checked').value,
-                distributionType: document.querySelector('input[name="distributionType"]:checked').value
+                distributionType: document.querySelector('input[name="distributionType"]:checked').value,
+                fairBench: document.getElementById("fairBench").checked
             };
 
             if (!validateRequiredFields()) return;
@@ -2899,6 +2977,7 @@ if (reduce) enterApp(); else play("random");
             document.getElementById("minWomen").value = "0";
             document.querySelector('input[name="modeDistribution"][value="random"]').checked = true;
             document.querySelector('input[name="distributionType"][value="full_teams"]').checked = true;
+            document.getElementById("fairBench").checked = false;
             document.querySelectorAll(".input-error").forEach(e => e.classList.remove("input-error"));
             document.querySelectorAll(".label-error").forEach(e => e.classList.remove("label-error"));
             document.getElementById("capacityError").classList.remove("visible");
@@ -2960,7 +3039,7 @@ if (reduce) enterApp(); else play("random");
                     updateSummaries();
                 });
             });
-            document.querySelectorAll('input[name="modeDistribution"], input[name="distributionType"]').forEach(r => {
+            document.querySelectorAll('input[name="modeDistribution"], input[name="distributionType"], #fairBench').forEach(r => {
                 r.addEventListener("change", () => { updateHints(); saveConfig(); updateSummaries(); });
             });
 
