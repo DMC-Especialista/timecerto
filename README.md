@@ -45,10 +45,10 @@ Jogadores, regras, configurações e histórico ficam salvos **só no seu aparel
 ## Publicar uma versão nova
 
 1. Atualize o `index.html`.
-2. No `sw.js`, troque o número da versão em `const CACHE = "time-certo-v1.3";` (ex.: `v1.4`), para os celulares baixarem a atualização.
+2. No `sw.js`, troque o número da versão em `const CACHE = "time-certo-v1.3.1";` (ex.: `v1.4`), para os celulares baixarem a atualização.
 
 ---
 
-Autor: **Diego M.** (by DMC) · Versão 1.3
+Autor: **Diego M.** (by DMC) · Versão 1.3.1
 
 © Diego M. Todos os direitos reservados.

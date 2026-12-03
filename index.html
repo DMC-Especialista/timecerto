@@ -842,9 +842,13 @@
             padding: 11px 12px;
             line-height: 1.35;
             resize: none;
-            overflow-y: auto;
+            overflow-y: hidden;          /* a barra só aparece quando o texto passa do tamanho máximo */
         }
         .verify-btn { width: 48px; padding: 0; flex-shrink: 0; }
+        .verify-input::placeholder { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        /* espaço do botão × só quando ele aparece */
+        .verify-field .verify-input { padding-right: 12px !important; }
+        .verify-field:has(.verify-clear.show) .verify-input { padding-right: 44px !important; }
         .verify-msg {
             display: flex;
             gap: 10px;
@@ -1705,7 +1709,7 @@ if (reduce) { window.tcSport = pickSport("random"); enterApp(); } else play("ran
                     <button class="head-btn" id="btnBack" type="button" aria-label="Voltar para a abertura" title="Voltar para a abertura"><i class="ic ic-back"></i></button>
                     <button class="head-btn" id="btnClose" type="button" aria-label="Sair do app" title="Sair do app"><i class="ic ic-x"></i></button>
                 </div>
-                <span class="signature">by DMC · v1.3</span>
+                <span class="signature">by DMC · v1.3.1</span>
             </div>
         </header>
 
@@ -1915,7 +1919,7 @@ if (reduce) { window.tcSport = pickSport("random"); enterApp(); } else play("ran
             <div class="verify-box">
                 <div class="verify-field">
                     <textarea id="verifyInput" class="input verify-input" rows="1" autocomplete="off" spellcheck="false"
-                              placeholder="Cole o código (TC-…) ou a mensagem"></textarea>
+                              placeholder="Código ou mensagem"></textarea>
                     <button type="button" class="verify-clear" id="verifyClear" onclick="clearVerify()" aria-label="Apagar texto" title="Apagar"><i class="ic ic-x"></i></button>
                 </div>
                 <button class="btn btn-primary verify-btn" onclick="verifyDraw()" aria-label="Conferir sorteio"><i class="ic ic-search"></i></button>
@@ -3809,7 +3813,7 @@ if (reduce) { window.tcSport = pickSport("random"); enterApp(); } else play("ran
         function clearVerify() {
             const vIn = document.getElementById("verifyInput");
             vIn.value = "";
-            vIn.style.height = "";
+            vIn.style.height = ""; vIn.style.overflowY = "";
             vIn.classList.remove("input-error");
             document.getElementById("verifyResult").innerHTML = "";
             document.getElementById("verifyClear").classList.remove("show");
@@ -3941,7 +3945,12 @@ if (reduce) { window.tcSport = pickSport("random"); enterApp(); } else play("ran
 
             // Caixa "Conferir sorteio": cresce conforme o texto colado; Enter confere
             const vIn = document.getElementById("verifyInput");
-            const grow = () => { vIn.style.height = "auto"; vIn.style.height = Math.min(vIn.scrollHeight + 2, 140) + "px"; };
+            const grow = () => {
+                vIn.style.height = "auto";
+                if (!vIn.value) { vIn.style.overflowY = "hidden"; return; }   // vazia: altura de 1 linha, sem barra
+                vIn.style.height = Math.min(vIn.scrollHeight + 2, 140) + "px";
+                vIn.style.overflowY = vIn.scrollHeight + 2 > 140 ? "auto" : "hidden";
+            };
             const syncClear = () => document.getElementById("verifyClear").classList.toggle("show", vIn.value.length > 0);
             vIn.addEventListener("input", () => { grow(); syncClear(); document.getElementById("verifyResult").innerHTML = ""; });
             vIn.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); verifyDraw(); } });
@@ -4017,7 +4026,7 @@ if (reduce) { window.tcSport = pickSport("random"); enterApp(); } else play("ran
         // ----------------------------------------------------------------------
         // Instalar no celular
         // ----------------------------------------------------------------------
-        const APP_VERSION = "1.3";
+        const APP_VERSION = "1.3.1";
         const APP_URL = "https://dmc-especialista.github.io/timecerto/";
         let deferredInstall = null;
         const isStandalone = () => (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;

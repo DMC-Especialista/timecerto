@@ -1,6 +1,6 @@
 // Time Certo v1.0 — guarda o app no aparelho para funcionar sem internet.
 // Ao publicar uma versão nova, troque o número abaixo (ex.: "time-certo-v1.1").
-const CACHE = "time-certo-v1.3";
+const CACHE = "time-certo-v1.3.1";
 const FILES = [
   "./",
   "./index.html",
