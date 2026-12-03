@@ -13,7 +13,14 @@ Sorteador de times para qualquer esporte (vôlei, futebol, basquete, tênis e ou
 - **Regras:** jogadores que devem ficar **juntos** ou **separados** são sempre respeitados, inclusive entre quem fica de fora.
 - **Chance igual de ficar de fora (opcional):** liga um modo em que todos têm a mesma chance de ficar de fora, mesmo em grupos com mais homens que mulheres (ou o contrário).
 - **Times completos ou tamanho equilibrado:** você escolhe se forma só times cheios ou divide todos entre os times.
-- **Compartilhar:** copia o resultado pronto para colar no WhatsApp.
+- **Compartilhar:** copia ou compartilha o resultado pronto para o WhatsApp.
+- **Rodízio de quem fica de fora:** quem ficou de fora nos últimos sorteios tem prioridade para jogar no próximo (pode desligar).
+- **Não repetir os mesmos times:** no modo Habilidade, evita formar times iguais aos do último sorteio, sem perder o equilíbrio (pode desligar).
+- **Times de tamanhos diferentes:** são equilibrados pela média de estrelas por pessoa.
+- **Aviso de regras impossíveis:** se uma regra contradiz outra (ou não cabe na configuração), o app avisa na hora e explica o motivo.
+- **Código do sorteio:** cada sorteio compartilhado leva um código (TC-XXXXXX). Na caixa **Conferir sorteio**, dá para ver se uma mensagem é original ou foi alterada.
+- **Histórico:** os últimos sorteios ficam salvos no aparelho.
+- **Visual:** abertura animada com vários esportes, animação dos times se organizando antes do resultado, tema claro e escuro automático.
 - **Funciona offline e pode ser instalado** como app no celular.
 
 ## Como instalar no celular
@@ -23,15 +30,15 @@ Sorteador de times para qualquer esporte (vôlei, futebol, basquete, tênis e ou
 
 ## Privacidade
 
-Jogadores, regras e configurações ficam salvos **só no seu aparelho**. Nada é enviado para servidores.
+Jogadores, regras, configurações e histórico ficam salvos **só no seu aparelho**. Nada é enviado para servidores.
 
 ## Publicar uma versão nova
 
 1. Atualize o `index.html`.
-2. No `sw.js`, troque o número da versão em `const CACHE = "time-certo-v1.0";` (ex.: `v1.1`), para os celulares baixarem a atualização.
+2. No `sw.js`, troque o número da versão em `const CACHE = "time-certo-v1.2";` (ex.: `v1.3`), para os celulares baixarem a atualização.
 
 ---
 
-Autor: **Diego M.** (by DMC) · Versão 1.1
+Autor: **Diego M.** (by DMC) · Versão 1.2
 
 © Diego M. Todos os direitos reservados.
